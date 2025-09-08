@@ -9,15 +9,15 @@ spring:
   application:
     name: java-server
   datasource:
-    url: jdbc:mysql://202.194.14.120:3306/web_db?allowPublicKeyRetrieval=true&useSSL=false
-    username: java_server
-    password: JavaServer2025@
+#    url: jdbc:mysql://202.194.14.120:3306/web_db?allowPublicKeyRetrieval=true&useSSL=false
+#    username: java_server
+#    password: JavaServer2025@
 #    url: jdbc:mysql://202.194.14.120:3306/java_db?allowPublicKeyRetrieval=true&useSSL=false
 #    username: java_server
 #    password: JavaServer2025@
-#    url: jdbc:mysql://202.194.14.120:3306/java_1_01?allowPublicKeyRetrieval=true&useSSL=false
-#    username: java_1_01
-#    password: JavaP101@
+    url: jdbc:mysql://202.194.14.120:3306/java_1_06?allowPublicKeyRetrieval=true&useSSL=false
+    username: java_1_06
+    password: JavaP106@
     hikari:
       minimum-idle: 1
       maximum-pool-size: 2
