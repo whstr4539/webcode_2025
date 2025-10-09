@@ -40,6 +40,8 @@ export interface FamilyMemberItem {
     gender: string;
     age: string;
     unit: string;
+    degree: string;
+    title: string;
 }
 //用于教师数据信息的定义
 export interface TeacherItem {
@@ -64,4 +66,15 @@ export interface FamilyMemberData {
     personId: number;
     dataList: FamilyMemberItem[];
     genderList: OptionItem[];
+}
+
+export interface TeacherData {
+    authHeader: any;
+    numName: string;
+    dataList: TeacherItem[];
+    pagination: Pagination;
+    currentIndex: number;
+    genderList: OptionItem[];
+    birthday: Date;
+    imgStr: string;
 }

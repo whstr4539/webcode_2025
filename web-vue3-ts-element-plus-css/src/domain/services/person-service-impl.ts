@@ -20,13 +20,19 @@ export class PersonServiceImpl implements IPersonService {
         });
         return res as DataResponse;
     }
-    //删除学生后台数据请求方法
-    public async studentDelete(personId: number): Promise<DataResponse> {
-        const res = await this.requestService.generalRequest("/api/student/studentDelete", {
-            personId: personId,
+    
+    //获取教师列表分页数据后台数据请求方法
+    public async getTeacherPageData(
+        numName: String | null,
+        currentPage: number
+    ): Promise<DataResponse> {
+        const res = await this.requestService.generalRequest("/api/teacher/getTeacherPageData", {
+            numName: numName,
+            currentPage: currentPage,
         });
         return res as DataResponse;
     }
+    
     //获取学生基本信息后台数据请求方法
     public async getStudentInfo(personId: number): Promise<StudentItem> {
         const res = await this.requestService.generalRequest("/api/student/getStudentInfo", {
@@ -90,7 +96,7 @@ export class PersonServiceImpl implements IPersonService {
     }
     //保存教师基本信息后台数据请求方法
     public async teacherEditSave(
-        teracherId: number,
+        personId: number | null,
         form: TeacherItem
     ): Promise<DataResponse> {
         const res = await this.requestService.generalRequest("/api/teacher/teacherEditSave", {
@@ -102,6 +108,12 @@ export class PersonServiceImpl implements IPersonService {
     //删除教师后台数据请求方法
     public async teacherDelete(personId: number): Promise<DataResponse> {
         const res = await this.requestService.generalRequest("/api/teacher/teacherDelete", {
+            personId: personId,
+        });
+        return res as DataResponse;
+    }
+    public async studentDelete(personId: number): Promise<DataResponse> {
+        const res = await this.requestService.generalRequest("/api/student/studentDelete", {
             personId: personId,
         });
         return res as DataResponse;

@@ -29,6 +29,7 @@ export class MenuManagePresenter {
             if (s == '') s = '3'
             else s = s + ',3'
         }
+        editedNode.userTypeIds = s
         const res = await this.service.menuSave(data.editType, editedNode)
         if (res.code == 0) {
             this.messageService.success('保存成功')

@@ -218,8 +218,8 @@ public class BaseService {
         if (id != null) {
             op = menuInfoRepository.findById(id);
             if(op.isPresent()) {
-                if(editType == 0 || editType == 1)
-                    return CommonMethod.getReturnMessageError("主键已经存在，不能添加");
+                //if(editType == 0 || editType == 1)
+                    //return CommonMethod.getReturnMessageError("主键已经存在，不能添加");
                 m = op.get();
             }
         }

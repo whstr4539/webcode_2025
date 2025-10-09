@@ -8,7 +8,7 @@
                 <el-input v-model="editedNode.id" placeholder="请输入主键ID" :readonly="data.readonly" />
             </el-form-item>
             <el-form-item label="菜单名称">
-                <el-input v-model="editedNode.id" placeholder="请输入菜单名称" />
+                <el-input v-model="editedNode.title" placeholder="请输入菜单名称" />
             </el-form-item>
             <el-form-item label="菜单标题">
                 <el-input v-model="editedNode.value" placeholder="请输入菜单标题" />
