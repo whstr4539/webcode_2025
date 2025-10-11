@@ -28,6 +28,14 @@ public class StudentLeaveService {
         this.teacherRepository = teacherRepository;
         this.studentLeaveRepository = studentLeaveRepository;
     }
+    public OptionItemList getStudentItemOptionList( DataRequest dataRequest) {
+        List<Student> sList = studentRepository.findStudentListByNumName("");  //数据库查询操作
+        List<OptionItem> itemList = new ArrayList<>();
+        for (Student s : sList) {
+            itemList.add(new OptionItem( s.getPersonId(),s.getPersonId()+"", s.getPerson().getNum()+"-"+s.getPerson().getName()));
+        }
+        return new OptionItemList(0, itemList);
+    }
 
     public OptionItemList getTeacherItemOptionList(DataRequest dataRequest) {
         List<Teacher> sList = teacherRepository.findAll();  //数据库查询操作
@@ -66,7 +74,8 @@ public class StudentLeaveService {
                 map.put("studentNum", s.getPerson().getNum());
                 map.put("studentName", s.getPerson().getName());
                 map.put("studentId", s.getPersonId());
-                map.put("teacherName", t.getPerson().getNum() + t.getPerson().getName());
+                map.put("teacherNum",t.getPerson().getNum());
+                map.put("teacherName", t.getPerson().getName());
                 map.put("state", sl.getState());
                 map.put("stateName", di.getDictionaryLabelByValue("SHZTM", sl.getState()+""));
                 map.put("reason", sl.getReason());

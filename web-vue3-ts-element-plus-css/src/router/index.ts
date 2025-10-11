@@ -69,6 +69,11 @@ const routes = [
     name: "Score",
     component: () => import("~/components/Score/index.vue"),
   },
+  {
+    path: "/studentLeave",
+    name: "StudentLeave",
+    component: () => import("~/components/StudentLeave/index.vue"),
+  },
 ];
 //路由创建
 const router = createRouter({

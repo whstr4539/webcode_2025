@@ -46,7 +46,16 @@ export interface FamilyMemberItem {
 //用于教师数据信息的定义
 export interface TeacherItem {
     personId: number;
-    person: PersonItem;
+    num: string;
+    name: string;
+    dept: string;
+    card: string;
+    gender: string;
+    genderName: string;
+    birthday: string;
+    email: string;
+    phone: string;
+    address: string;
     title: string;
     degree: string;
 }

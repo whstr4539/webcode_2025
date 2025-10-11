@@ -10,11 +10,19 @@ export interface StudentLeaveItem {
     teacherNum:string;
     teacherName: string;
     leaveDate: string;
+    studentId: number;
+    teacherId: number;
+    teacherComment: string;
+    adminComment: string;
 }
 
 export interface StudentLeaveData {
     numName: string;
+    search: string;
+    state: number;
+    stateName: string;
     dataList: StudentLeaveItem[];
-    selectList: OptionItem[];
+    studentList: OptionItem[];
+    teacherList: OptionItem[];
     currentIndex: number;
 }

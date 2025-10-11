@@ -43,19 +43,19 @@
               <el-row :gutter="16">
                 <el-col :span="12">
                   <el-form-item label="学号">
-                    <el-input v-model="itemData.person.num" placeholder="请输入学号" class="form-input" />
+                    <el-input v-model="itemData.num" placeholder="请输入学号" class="form-input" />
                   </el-form-item>
                 </el-col>
                 <el-col :span="12">
                   <el-form-item label="姓名">
-                    <el-input v-model="itemData.person.name" placeholder="请输入姓名" class="form-input" />
+                    <el-input v-model="itemData.name" placeholder="请输入姓名" class="form-input" />
                   </el-form-item>
                 </el-col>
               </el-row>
               <el-row :gutter="16">
                 <el-col :span="12">
                   <el-form-item label="学院">
-                    <el-input v-model="itemData.person.dept" placeholder="请输入学院" class="form-input" />
+                    <el-input v-model="itemData.dept" placeholder="请输入学院" class="form-input" />
                   </el-form-item>
                 </el-col>
                 <el-col :span="12">
@@ -72,14 +72,14 @@
                 </el-col>
                 <el-col :span="12">
                   <el-form-item label="证件号码">
-                    <el-input v-model="itemData.person.card" placeholder="请输入证件号码" class="form-input" />
+                    <el-input v-model="itemData.card" placeholder="请输入证件号码" class="form-input" />
                   </el-form-item>
                 </el-col>
               </el-row>
               <el-row :gutter="16">
                 <el-col :span="12">
                   <el-form-item label="性别">
-                    <el-select v-model="itemData.person.gender" style="width: 100%" class="form-select">
+                    <el-select v-model="itemData.gender" style="width: 100%" class="form-select">
                       <el-option v-for="item in data.genderList" :key="item.value" :value="item.value"
                         :label="item.title" />
                     </el-select>
@@ -95,19 +95,19 @@
               <el-row :gutter="16">
                 <el-col :span="12">
                   <el-form-item label="邮箱">
-                    <el-input v-model="itemData.person.email" placeholder="请输入邮箱" class="form-input" />
+                    <el-input v-model="itemData.email" placeholder="请输入邮箱" class="form-input" />
                   </el-form-item>
                 </el-col>
                 <el-col :span="12">
                   <el-form-item label="电话">
-                    <el-input v-model="itemData.person.phone" placeholder="请输入电话" class="form-input" />
+                    <el-input v-model="itemData.phone" placeholder="请输入电话" class="form-input" />
                   </el-form-item>
                 </el-col>
               </el-row>
               <el-row :gutter="16">
                 <el-col :span="24">
                   <el-form-item label="地址">
-                    <el-input v-model="itemData.person.address" placeholder="请输入地址" class="form-input" />
+                    <el-input v-model="itemData.address" placeholder="请输入地址" class="form-input" />
                   </el-form-item>
                 </el-col>
               </el-row>
