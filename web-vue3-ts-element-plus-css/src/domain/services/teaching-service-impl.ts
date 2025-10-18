@@ -74,5 +74,50 @@ export class TeachingServiceImpl implements ITeachingService {
         });
         return res as DataResponse;
     }
+    public async getScholarshipList(
+        personId: number | null,
+        scholarshipTypeId: number | null,
+        academicYear?: string
+    ): Promise<[]> {
+        const res = await this.requestService.generalRequest("/api/scholarship/getScholarshipList", {
+            personId: personId,
+            scholarshipTypeId: scholarshipTypeId,
+            academicYear: academicYear,
+        });
+        if (!res || !res.data) {
+            // 当API请求失败时返回空数组
+            return [];
+        }
+        return res.data as [];
+    }
+    
+    
+    // 奖学金保存后台数据请求方法
+    public async scholarshipSave(
+        scholarshipTypeId: number,
+        personId: number,
+    ): Promise<DataResponse> {
+        const res = await this.requestService.generalRequest("/api/scholarship/scholarshipSave", {
+            scholarshipTypeId: scholarshipTypeId,
+            personId: personId,
+        });
+        if (!res) {
+            // 当API请求失败时返回默认响应
+            return { code: -1, msg: '操作失败', data: null };
+        }
+        return res as DataResponse;
+    }
+    
+    // 奖学金删除后台数据请求方法
+    public async scholarshipDelete(scholarshipTypeId: number): Promise<DataResponse> {
+        const res = await this.requestService.generalRequest("/api/scholarship/scholarshipDelete", {
+            scholarshipTypeId: scholarshipTypeId,
+        });
+        if (!res) {
+            // 当API请求失败时返回默认响应
+            return { code: -1, msg: '操作失败', data: null };
+        }
+        return res as DataResponse;
+    }
 
 }
