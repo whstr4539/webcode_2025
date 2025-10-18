@@ -329,4 +329,5 @@ const familyMember = async (personId: number) => {
   memberVisible.value = true;
 };
 </script>
+>>>>>>> 99b1633de62569634231abdd86840af0996905ff
 <style lang="scss" scoped></style>
