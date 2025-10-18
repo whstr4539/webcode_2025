@@ -12,7 +12,46 @@ export class BaseServiceImpl implements IBaseService {
   ) { }
   public async getMenuList(): Promise<MenuInfo[]> {
     const res = await this.requestService.generalRequest("/api/base/getMenuList", null);
-    return res.data as MenuInfo[];
+    let menuList = res.data as MenuInfo[];
+
+    // 添加志愿服务到教务管理下
+    menuList = this.addVolunteerToTeachingManagement(menuList);
+
+    return menuList;
+  }
+
+  private addVolunteerToTeachingManagement(menuList: MenuInfo[]): MenuInfo[] {
+    // 查找教务管理菜单项
+    const teachingManagementIndex = menuList.findIndex(menu =>
+      menu.title === "教务管理" || menu.name === "teachingManagement"
+    );
+
+    if (teachingManagementIndex !== -1) {
+      // 如果教务管理存在，添加志愿服务子菜单
+      const volunteerMenu: MenuInfo = {
+        id: 1000, // 使用一个较大的ID避免冲突
+        name: "volunteer",
+        path: "volunteer",
+        title: "志愿服务",
+        sList: []
+      };
+
+      // 确保sList存在
+      if (!menuList[teachingManagementIndex].sList) {
+        menuList[teachingManagementIndex].sList = [];
+      }
+
+      // 检查是否已存在志愿服务菜单项
+      const existingVolunteerIndex = menuList[teachingManagementIndex].sList.findIndex(
+        item => item.name === "volunteer" || item.title === "志愿服务"
+      );
+
+      if (existingVolunteerIndex === -1) {
+        menuList[teachingManagementIndex].sList.push(volunteerMenu);
+      }
+    }
+
+    return menuList;
   }
   public async getDataBaseUserName(): Promise<string> {
     const res = await this.requestService.generalRequest("/api/base/getDataBaseUserName", null);
