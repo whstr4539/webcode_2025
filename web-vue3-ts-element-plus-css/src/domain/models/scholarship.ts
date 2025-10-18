@@ -15,6 +15,7 @@ export interface ScholarshipItem {
   className: string;
   amount: number;
   academicYear: string;
+  scholarshipName?: string; // 添加可选的奖学金名称字段
 }
 export interface ScholarshipData {
   personId: number;
