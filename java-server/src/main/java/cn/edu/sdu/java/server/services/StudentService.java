@@ -39,9 +39,7 @@ public class StudentService {
     private final FamilyMemberRepository familyMemberRepository;
     private final SystemService systemService;
     private final ScoreRepository scoreRepository;
-    private final ScholarshipRepository scholarshipRepository;
-
-    public StudentService(PersonRepository personRepository, StudentRepository studentRepository, UserRepository userRepository, UserTypeRepository userTypeRepository, PasswordEncoder encoder, FeeRepository feeRepository, FamilyMemberRepository familyMemberRepository, SystemService systemService, ScoreRepository scoreRepository,ScholarshipRepository scholarshipRepository) {
+    public StudentService(PersonRepository personRepository, StudentRepository studentRepository, UserRepository userRepository, UserTypeRepository userTypeRepository, PasswordEncoder encoder, FeeRepository feeRepository, FamilyMemberRepository familyMemberRepository, SystemService systemService, ScoreRepository scoreRepository) {
         this.personRepository = personRepository;
         this.studentRepository = studentRepository;
         this.userRepository = userRepository;
@@ -51,7 +49,6 @@ public class StudentService {
         this.familyMemberRepository = familyMemberRepository;
         this.systemService = systemService;
         this.scoreRepository = scoreRepository;
-        this.scholarshipRepository = scholarshipRepository;
     }
 
     public Map<String,Object> getMapFromStudent(Student s) {
@@ -516,33 +513,6 @@ public class StudentService {
         data.put("scoreList", getStudentScoreList(sList));
         data.put("markList", getStudentMarkList(sList));
         data.put("feeList", getStudentFeeList(s.getPersonId()));
-        data.put("scholarshipList", getStudentScholarshipList(s.getPersonId())); // 添加奖学金信息
         return CommonMethod.getReturnData(data);//将前端所需数据保留Map对象里，返还前端
-    }
-
-    public DataResponse getStudentScholarshipList(DataRequest dataRequest) {
-        Integer personId = dataRequest.getInteger("personId");
-        if (personId == null || personId <= 0) {
-            return CommonMethod.getReturnMessageError("无效的学生ID！");
-        }
-        List<Map<String,Object>> scholarshipList = getStudentScholarshipList(personId);
-        return CommonMethod.getReturnData(scholarshipList);
-    }
-
-    private List<Map<String,Object>> getStudentScholarshipList(Integer personId) {
-        List<Scholarship> scholarshipList = scholarshipRepository.findByStudentPersonId(personId);
-        List<Map<String,Object>> resultList = new ArrayList<>();
-        if (scholarshipList != null && !scholarshipList.isEmpty()) {
-            for (Scholarship scholarship : scholarshipList) {
-                Map<String,Object> m = new HashMap<>();
-                m.put("scholarshipId", scholarship.getScholarshipId());
-                m.put("scholarshipName", scholarship.getScholarshipName());
-                m.put("amount", scholarship.getAmount());
-                m.put("academicYear", scholarship.getAcademicYear());
-                m.put("scholarshipTypeId", scholarship.getScholarshipTypeId());
-                resultList.add(m);
-            }
-        }
-        return resultList;
     }
 }

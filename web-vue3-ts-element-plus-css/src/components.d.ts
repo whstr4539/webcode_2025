@@ -51,10 +51,17 @@ declare module 'vue' {
     Password: typeof import('./components/Password/index.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+<<<<<<< HEAD
     Scholarship: typeof import('./components/Scholarship/index.vue')['default']
     Score: typeof import('./components/Score/index.vue')['default']
     Student: typeof import('./components/Student/index.vue')['default']
     StudentIntroduce: typeof import('./components/StudentIntroduce/index.vue')['default']
+=======
+    Score: typeof import('./components/Score/index.vue')['default']
+    Student: typeof import('./components/Student/index.vue')['default']
+    StudentIntroduce: typeof import('./components/StudentIntroduce/index.vue')['default']
+    StudentLeave: typeof import('./components/StudentLeave/index.vue')['default']
+>>>>>>> 99b1633de62569634231abdd86840af0996905ff
     SystemIntroduce: typeof import('./components/SystemIntroduce/index.vue')['default']
     Teacher: typeof import('./components/Teacher/index.vue')['default']
     TeacherIntroduce: typeof import('./components/TeacherIntroduce/index.vue')['default']

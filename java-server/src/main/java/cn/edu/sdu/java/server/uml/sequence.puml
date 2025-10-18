@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 'https://plantuml.com/sequence-diagram
 
 autonumber
@@ -13,4 +14,21 @@ end
 StudentController-> StudentController: getStudentMapList List
 StudentController -> HttpRequestUtil: getStudentList dataResponse
 HttpRequestUtil --> fxStudentController: request res
+=======
+'https://plantuml.com/sequence-diagram
+
+autonumber
+fxStudentController -> HttpRequestUtil: request req
+HttpRequestUtil --> StudentController: getStudentList dataRequest
+StudentController-> StudentController: getStudentMapList numName
+StudentController-> StudentRepository : findStudentListByNumName numName
+StudentRepository-> StudentController: findStudentListByNumName List
+loop
+StudentController-> StudentService: getMapFromStudent student s
+StudentService -> StudentController: getMapFromStudent map
+end
+StudentController-> StudentController: getStudentMapList List
+StudentController -> HttpRequestUtil: getStudentList dataResponse
+HttpRequestUtil --> fxStudentController: request res
+>>>>>>> 99b1633de62569634231abdd86840af0996905ff
 @enduml

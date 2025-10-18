@@ -70,9 +70,9 @@ const routes = [
     component: () => import("~/components/Score/index.vue"),
   },
   {
-    path: "/scholarship",
-    name: "Scholarship",
-    component:() => import("~/components/Scholarship/index.vue"),
+    path: "/studentLeave",
+    name: "StudentLeave",
+    component: () => import("~/components/StudentLeave/index.vue"),
   },
 ];
 //路由创建

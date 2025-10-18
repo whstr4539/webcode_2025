@@ -10,4 +10,3 @@ public interface StatisticsDayRepository extends JpaRepository<StatisticsDay, In
     @Query(value=" from StatisticsDay where day >=?1 and day <= ?2 order by day " )
     List<StatisticsDay> findListByDay(String startDay, String endDay);
 }
-                                                                                               

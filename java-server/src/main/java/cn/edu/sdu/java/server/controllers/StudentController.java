@@ -153,11 +153,4 @@ public class StudentController {
     public DataResponse getStudentIntroduceData(@Valid @RequestBody DataRequest dataRequest) {
         return studentService.getStudentIntroduceData(dataRequest);
     }
-    
-
-    @PostMapping("/getStudentScholarshipList")
-    @PreAuthorize("hasRole('STUDENT') or hasRole('ADMIN')")
-    public DataResponse getStudentScholarshipList(@Valid @RequestBody DataRequest dataRequest) {
-        return studentService.getStudentScholarshipList(dataRequest);
-    }
 }
