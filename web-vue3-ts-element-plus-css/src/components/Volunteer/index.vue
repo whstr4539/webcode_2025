@@ -14,22 +14,22 @@
       </template>
 
       <div class="edit-form-container">
-        <el-form ref="form" :model="itemData" :rules="formRules" label-width="120px" class="base-table-edit-form">
+        <el-form ref="form" :model="itemData" label-width="120px" class="base-table-edit-form">
           <el-row :gutter="16">
             <el-col :span="12">
-              <el-form-item label="学号" prop="studentNum">
+              <el-form-item label="学号">
                 <el-input v-model="itemData.studentNum" placeholder="请输入学号" class="form-input" />
               </el-form-item>
             </el-col>
             <el-col :span="12">
-              <el-form-item label="姓名" prop="studentName">
+              <el-form-item label="姓名">
                 <el-input v-model="itemData.studentName" placeholder="请输入姓名" class="form-input" />
               </el-form-item>
             </el-col>
           </el-row>
           <el-row :gutter="16">
             <el-col :span="12">
-              <el-form-item label="活动名称" prop="activityName">
+              <el-form-item label="活动名称">
                 <el-input v-model="itemData.activityName" placeholder="请输入活动名称" class="form-input" />
               </el-form-item>
             </el-col>
@@ -215,8 +215,7 @@ import type { VolunteerData, VolunteerItem } from "~/domain/models/volunteer";
 import { container } from '~/inverfiy.config';
 import { ID_VOLUNTEER_PRESENTER } from '~/types';
 import { VolunteerPresenter } from "~/domain/presenters/volunteer-presenter";
-import { ref, watch } from "vue";
-import type { FormInstance } from 'element-plus';
+import { ref } from "vue";
 import {
   Star, Edit, Delete, Plus, Search, Download,
   Check, Close
@@ -226,27 +225,6 @@ const presenter = container.get<VolunteerPresenter>(ID_VOLUNTEER_PRESENTER);
 let data = ref<VolunteerData>({ pagination: {} } as VolunteerData);
 let itemData = ref<VolunteerItem>({} as VolunteerItem);
 let editVisible = ref(false);
-let form = ref<FormInstance>();
-
-// 表单验证规则
-const formRules = {
-  studentNum: [
-    { required: true, message: '请输入学号', trigger: 'blur' }
-  ],
-  studentName: [
-    { required: true, message: '请输入姓名', trigger: 'blur' }
-  ],
-  activityName: [
-    { required: true, message: '请输入活动名称', trigger: 'blur' }
-  ]
-};
-
-// 监听对话框显示状态，重置表单验证
-watch(editVisible, (newVal) => {
-  if (!newVal && form.value) {
-    form.value.clearValidate();
-  }
-});
 
 presenter.volunteerInit().then((res) => {
   data.value = res;
@@ -277,31 +255,8 @@ const editItem = async (index: number) => {
 };
 
 const itemSubmit = async () => {
-  console.log('=== 开始提交表单 ===');
-  console.log('表单引用:', form.value);
-  console.log('当前数据:', itemData.value);
-  
-  if (!form.value) {
-    console.log('表单引用为空，无法提交');
-    return;
-  }
-  
-  try {
-    console.log('开始表单验证...');
-    // Element Plus的validate()方法验证成功时不会抛出错误，失败时会抛出错误
-    await form.value.validate();
-    console.log('表单验证通过，准备提交数据:', itemData.value);
-    
-    // 验证通过，提交数据
-    console.log('调用presenter.itemSubmit...');
-    await presenter.itemSubmit(itemData.value, data.value);
-    console.log('数据提交成功');
-    editVisible.value = false;
-    console.log('对话框已关闭');
-  } catch (error) {
-    // 验证失败，Element Plus会自动显示错误信息
-    console.log('表单验证失败:', error);
-  }
+  await presenter.itemSubmit(itemData.value, data.value);
+  editVisible.value = false;
 };
 
 const deleteItem = async (index: number) => {
