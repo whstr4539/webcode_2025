@@ -55,7 +55,7 @@
               <Edit />
             </el-icon>
           </div>
-          <h3 class="dialog-title">学生信息编辑</h3>
+          <h3 class="dialog-title">教师信息编辑</h3>
         </div>
       </template>
 
