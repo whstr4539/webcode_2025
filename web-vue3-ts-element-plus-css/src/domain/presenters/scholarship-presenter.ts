@@ -111,7 +111,7 @@ export class ScholarshipPresenter{
                             return;
                         }
                         try {
-                            const res = await this.service.scholarshipDelete(data.dataList[index].scholarshipTypeId);
+                            const res = await this.service.scholarshipDelete(data.dataList[index].scholarshipId);
                             if (res && res.code == 0) {
                                 this.messageService.success("删除成功");
                                 data.dataList.splice(index, 1);

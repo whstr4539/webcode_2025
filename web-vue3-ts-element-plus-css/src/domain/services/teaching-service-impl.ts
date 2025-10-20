@@ -128,9 +128,9 @@ export class TeachingServiceImpl implements ITeachingService {
     }
     
     // 奖学金删除后台数据请求方法
-    public async scholarshipDelete(scholarshipTypeId: number): Promise<DataResponse> {
+    public async scholarshipDelete(scholarshipId: number): Promise<DataResponse> {
         const res = await this.requestService.generalRequest("/api/scholarship/scholarshipDelete", {
-            scholarshipTypeId: scholarshipTypeId,
+            scholarshipId: scholarshipId,
         });
         if (!res) {
             // 当API请求失败时返回默认响应
