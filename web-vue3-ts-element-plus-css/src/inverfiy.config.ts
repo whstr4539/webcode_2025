@@ -92,10 +92,10 @@ container.bind<FamilyMemberPresenter>(ID_FAMILY_MEMBER_PRESENTER).to(FamilyMembe
 container.bind<CoursePresenter>(ID_COURSE_PRESENTER).to(CoursePresenter).inSingletonScope();
 container.bind<ScorePresenter>(ID_SCORE_PRESENTER).to(ScorePresenter).inSingletonScope();
 container.bind<ScholarshipPresenter>(ID_SCHOLARSHIP_PRESENTER).to(ScholarshipPresenter).inSingletonScope();
-<<<<<<< HEAD
+
 container.bind<StudentLeavePresenter>(ID_STUDENT_LEAVE_PRESENTER).to(StudentLeavePresenter).inSingletonScope();
-=======
+
 container.bind<VolunteerPresenter>(ID_VOLUNTEER_PRESENTER).to(VolunteerPresenter).inSingletonScope();
->>>>>>> db86993f0e7feaa7cc6b3f94191cda76c41e2787
+
 
 export { container };
