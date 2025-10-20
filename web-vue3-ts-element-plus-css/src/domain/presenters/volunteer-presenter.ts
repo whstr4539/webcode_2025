@@ -1,9 +1,10 @@
 import { VolunteerData, VolunteerItem } from "~/domain/models/volunteer";
-import { ID_REQUEST_SERVICE, ID_MESSAGE_SERVICE, ID_BASE_SERVICE, ID_COMM_SERVICE } from "~/types";
+import { ID_REQUEST_SERVICE, ID_MESSAGE_SERVICE, ID_BASE_SERVICE, ID_COMM_SERVICE, ID_VOLUNTEER_SERVICE } from "~/types";
 import { IRequestService } from "~/infrastructure/boundaries/request-service";
 import { ICommService } from "~/infrastructure/boundaries/comm-service";
 import { IMessageService } from "~/infrastructure/boundaries/message-service";
 import { IBaseService } from "~/infrastructure/boundaries/base-service";
+import { IVolunteerService } from "~/domain/boundaries/volunteer-service";
 import { inject, injectable } from "inversify";
 
 @injectable()
@@ -12,7 +13,8 @@ export class VolunteerPresenter {
     @inject(ID_REQUEST_SERVICE) private readonly requestService: IRequestService,
     @inject(ID_COMM_SERVICE) private readonly commService: ICommService,
     @inject(ID_MESSAGE_SERVICE) private readonly messageService: IMessageService,
-    @inject(ID_BASE_SERVICE) private readonly baseService: IBaseService
+    @inject(ID_BASE_SERVICE) private readonly baseService: IBaseService,
+    @inject(ID_VOLUNTEER_SERVICE) private readonly volunteerService: IVolunteerService
   ) { }
 
   public async volunteerInit(): Promise<VolunteerData> {
@@ -29,65 +31,20 @@ export class VolunteerPresenter {
     data.activityTypeList.unshift({ id: 0, value: "", title: "请选择..." });
     data.statusList.unshift({ id: 0, value: "", title: "请选择..." });
 
-    // 开发模式下添加示例数据
-    if (import.meta.env.DEV) {
-      data.dataList = [
-        {
-          volunteerId: 1,
-          personId: 1,
-          studentNum: '20230001',
-          studentName: '张三',
-          activityName: '社区环保活动',
-          activityType: 'ENVIRONMENTAL',
-          activityTypeName: '环保服务',
-          organization: '环保协会',
-          location: '社区公园',
-          startTime: '2024-01-15 09:00:00',
-          endTime: '2024-01-15 12:00:00',
-          duration: 3,
-          description: '参与社区公园的垃圾清理和环境美化工作',
-          status: 'COMPLETED',
-          statusName: '已完成',
-          createTime: '2024-01-10 10:00:00',
-          updateTime: '2024-01-15 12:30:00'
-        },
-        {
-          volunteerId: 2,
-          personId: 2,
-          studentNum: '20230002',
-          studentName: '李四',
-          activityName: '敬老院慰问活动',
-          activityType: 'ELDERLY_CARE',
-          activityTypeName: '敬老服务',
-          organization: '青年志愿者协会',
-          location: '阳光敬老院',
-          startTime: '2024-02-20 14:00:00',
-          endTime: '2024-02-20 17:00:00',
-          duration: 3,
-          description: '为敬老院老人表演节目、聊天陪伴',
-          status: 'COMPLETED',
-          statusName: '已完成',
-          createTime: '2024-02-15 09:00:00',
-          updateTime: '2024-02-20 17:30:00'
-        }
-      ];
-      data.pagination.total = data.dataList.length;
-    } else {
-      await this.getVolunteerDataPage(data);
-    }
+    await this.getVolunteerDataPage(data);
 
     return data;
   }
 
   public async getVolunteerDataPage(data: VolunteerData): Promise<void> {
-    const res = await this.requestService.generalRequest("/api/volunteer/getVolunteerPageData", {
-      searchKey: data.searchKey,
-      currentPage: data.pagination.currentPage,
-      pageSize: data.pagination.pageSize
-    });
-    data.pagination.total = res.data.dataTotal;
-    data.pagination.pageSize = res.data.pageSize;
-    data.dataList = res.data.dataList;
+    const pageData = await this.volunteerService.getVolunteerPageData(
+      data.searchKey,
+      data.pagination.currentPage,
+      data.pagination.pageSize
+    );
+    data.pagination.total = pageData.dataTotal;
+    data.pagination.pageSize = pageData.pageSize;
+    data.dataList = pageData.dataList;
   }
 
   public async doExport(data: VolunteerData): Promise<void> {
@@ -105,7 +62,7 @@ export class VolunteerPresenter {
 
   public addItem(data: VolunteerData): VolunteerItem {
     let item = {
-      volunteerId: 0,
+      volunteerId: null, // 新增记录时设置为null，让后端自动生成ID
       personId: 0,
       studentNum: '',
       studentName: '',
@@ -138,71 +95,25 @@ export class VolunteerPresenter {
     console.log('提交的数据:', item);
     console.log('当前索引:', data.currentIndex);
 
-    // 开发模式下使用模拟数据
-    if (import.meta.env.DEV) {
-      console.log('进入开发模式模拟数据逻辑');
-      // 模拟提交成功
-      if (data.currentIndex == -1) {
-        console.log('添加新记录');
-        // 添加新记录
-        const newItem: VolunteerItem = {
-          ...item,
-          volunteerId: Date.now(),
-          personId: 1,
-          activityTypeName: data.activityTypeList.find(t => t.value === item.activityType)?.title || '',
-          statusName: data.statusList.find(s => s.value === item.status)?.title || '',
-          createTime: new Date().toISOString(),
-          updateTime: new Date().toISOString()
-        };
-        console.log('新记录数据:', newItem);
+    try {
+      // 使用新的VolunteerService进行提交
+      const result = await this.volunteerService.volunteerEditSave(item);
 
-        // 确保dataList存在
-        if (!data.dataList) {
-          data.dataList = [];
+      if (result.code === 0) {
+        // 提交成功，刷新数据
+        await this.getVolunteerDataPage(data);
+
+        if (data.currentIndex == -1) {
+          this.messageService.success("添加成功");
+        } else {
+          this.messageService.success("修改成功");
         }
-
-        // 使用数组解构创建新数组以触发响应式更新
-        data.dataList = [newItem, ...data.dataList];
-        data.pagination.total++;
-        this.messageService.success("添加成功");
-        console.log('添加成功，当前数据列表长度:', data.dataList.length);
       } else {
-        console.log('更新现有记录，索引:', data.currentIndex);
-        // 更新现有记录
-        const updatedItem = {
-          ...data.dataList[data.currentIndex],
-          ...item,
-          activityTypeName: data.activityTypeList.find(t => t.value === item.activityType)?.title || '',
-          statusName: data.statusList.find(s => s.value === item.status)?.title || '',
-          updateTime: new Date().toISOString()
-        };
-
-        // 使用数组解构创建新数组以触发响应式更新
-        const newDataList = [...data.dataList];
-        newDataList[data.currentIndex] = updatedItem;
-        data.dataList = newDataList;
-
-        this.messageService.success("修改成功");
-        console.log('修改成功');
+        this.messageService.error(result.msg || "提交失败");
       }
-      return;
-    }
-
-    // 生产模式下调用真实API
-    const res = await this.requestService.generalRequest("/api/volunteer/volunteerEditSave", item);
-    if (res.code == 0) {
-      let volunteerId = res.data;
-      const updatedItem = await this.requestService.generalRequest("/api/volunteer/getVolunteerInfo", { volunteerId });
-      if (data.currentIndex == -1) {
-        data.dataList.push(updatedItem);
-        data.pagination.total++;
-        this.messageService.success("添加成功");
-      } else {
-        data.dataList[data.currentIndex] = updatedItem;
-        this.messageService.success("修改成功");
-      }
-    } else {
-      this.messageService.error(res.msg);
+    } catch (error) {
+      console.error('提交志愿服务记录失败:', error);
+      this.messageService.error("提交失败，请检查网络连接");
     }
   }
 
@@ -211,15 +122,25 @@ export class VolunteerPresenter {
     if (!result) {
       return;
     }
-    const res = await this.requestService.generalRequest("/api/volunteer/volunteerDelete", {
-      volunteerId: data.dataList[index].volunteerId
-    });
-    if (res.code == 0) {
-      this.messageService.success("删除成功");
-      data.dataList.splice(index, 1);
-      data.pagination.total--;
-    } else {
-      this.messageService.error(res.msg);
+
+    const volunteerId = data.dataList[index].volunteerId;
+    if (volunteerId === null) {
+      this.messageService.error("无法删除未保存的记录");
+      return;
+    }
+
+    try {
+      const res = await this.volunteerService.volunteerDelete(volunteerId);
+      if (res.code == 0) {
+        this.messageService.success("删除成功");
+        // 刷新数据
+        await this.getVolunteerDataPage(data);
+      } else {
+        this.messageService.error(res.msg);
+      }
+    } catch (error) {
+      console.error('删除志愿服务记录失败:', error);
+      this.messageService.error("删除失败，请检查网络连接");
     }
   }
 }

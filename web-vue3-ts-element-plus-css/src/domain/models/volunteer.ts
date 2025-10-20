@@ -2,7 +2,7 @@ import { OptionItem, Pagination } from "~/infrastructure/models/base";
 
 // 志愿服务项目数据项定义
 export interface VolunteerItem {
-  volunteerId: number;
+  volunteerId: number | null;
   personId: number;
   studentNum: string;
   studentName: string;
