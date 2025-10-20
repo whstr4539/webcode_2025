@@ -1,4 +1,3 @@
-
 import { Container } from 'inversify';
 import {
     ID_LOGIN_SERVICE, ID_STORE_SERVICE, ID_REQUEST_SERVICE, ID_COMM_SERVICE, ID_MESSAGE_SERVICE,
@@ -57,8 +56,8 @@ import { CoursePresenter } from '~/domain/presenters/course-presenter';
 import { ScorePresenter } from '~/domain/presenters/score-presenter';
 
 import { StudentLeavePresenter } from '~/domain/presenters/student-leave-presenter';
-import { ScholarshipPresenter } from '~/domain/presenters/scholarship-presenter'
-import { VolunteerPresenter } from '~/domain/presenters/volunteer-presenter'
+import { ScholarshipPresenter } from '~/domain/presenters/scholarship-presenter';
+import { VolunteerPresenter } from '~/domain/presenters/volunteer-presenter';
 
 const container = new Container();
 container.bind<ILoginService>(ID_LOGIN_SERVICE).to(LoginServiceImpl).inSingletonScope();

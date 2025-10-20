@@ -519,7 +519,7 @@ const resizeChart = (): void => {
     text-align: center;
 }
 
-.person-avatar {
+.student-avatar {
     width: 160px;
     height: 200px;
     border-radius: 12px;
@@ -546,7 +546,7 @@ const resizeChart = (): void => {
 }
 
 /* 表单样式 */
-.base-table-form {
+.student-form {
     :deep(.el-form-item__label) {
         color: #606266;
         font-weight: 500;
@@ -562,113 +562,166 @@ const resizeChart = (): void => {
         background: #f8f9fa;
         border: 1px solid #e9ecef;
         box-shadow: none;
-        
-        .el-input__inner {
-            color: #6c757d;
-            font-weight: 500;
+        transition: all 0.3s ease;
+
+        &:hover {
+            border-color: #667eea;
+            background: #f0f2ff;
         }
+    }
+
+    :deep(.el-input__inner) {
+        color: #495057;
+        font-weight: 500;
     }
 }
 
 /* 成绩表格样式 */
 .table-container {
-    padding: 20px 24px;
+    padding: 24px;
 }
 
 .score-table {
-    width: 100%;
-    
-    :deep(.el-table__header-wrapper) {
+    :deep(.el-table__header) {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+
         th {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: transparent !important;
+            color: #2c3e50;
             font-weight: 600;
-            border: none;
+            border-bottom: 2px solid #667eea;
         }
     }
-    
-    :deep(.el-table__body-wrapper) {
-        tr:hover > td {
-            background-color: rgba(102, 126, 234, 0.05);
+
+    :deep(.el-table__row) {
+        transition: all 0.3s ease;
+
+        &:hover {
+            background: linear-gradient(135deg, #f0f2ff 0%, #e6f0ff 100%) !important;
         }
+    }
+
+    :deep(.el-table td) {
+        border-bottom: 1px solid #f0f2f5;
+        padding: 12px 0;
     }
 }
 
 .sequence-number {
-    color: #667eea;
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
     font-weight: 600;
 }
 
-/* 图表容器样式 */
+/* 图表区域样式 */
 .charts-container {
-    padding: 20px 24px;
+    padding: 24px;
 }
 
 .chart-item {
-    background: #f8f9fa;
+    background: #ffffff;
     border-radius: 8px;
-    padding: 16px;
-    height: 300px;
-    border: 1px solid rgba(102, 126, 234, 0.1);
+    border: 1px solid #f0f2f5;
+    overflow: hidden;
+    transition: all 0.3s ease;
+
+    &:hover {
+        box-shadow: 0 4px 16px rgba(102, 126, 234, 0.15);
+        transform: translateY(-2px);
+    }
 }
 
 .chart-header {
-    margin-bottom: 16px;
-    text-align: center;
-    
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f2f5;
+
     h4 {
-        color: #2c3e50;
-        font-size: 16px;
-        font-weight: 600;
         margin: 0;
+        color: #2c3e50;
+        font-size: 14px;
+        font-weight: 600;
     }
 }
 
 .chart-content {
     width: 100%;
-    height: calc(100% - 40px);
+    height: 280px;
+    padding: 16px;
+    background: #ffffff;
+}
+
+/* 图表容器样式 */
+#myChartBar,
+#myChartPie,
+#myChartLine {
+    background: #ffffff;
+    border-radius: 8px;
 }
 
 /* 响应式设计 */
 @media (max-width: 1200px) {
     .info-content {
         flex-direction: column;
-        gap: 20px;
     }
-    
+
     .info-right {
         width: 100%;
         justify-content: center;
     }
-    
-    .charts-container .el-col {
-        margin-bottom: 20px;
+
+    .charts-container {
+        :deep(.el-col) {
+            margin-bottom: 20px;
+        }
     }
 }
 
 @media (max-width: 768px) {
-    .card-header {
-        padding: 12px 16px;
-        
-        .card-title {
-            font-size: 16px;
-        }
+    .student-introduce-container {
+        padding: 12px;
     }
-    
-    .info-content {
-        padding: 16px;
-    }
-    
-    .table-container {
-        padding: 16px;
-    }
-    
+
+    .info-content,
+    .table-container,
     .charts-container {
         padding: 16px;
     }
-    
-    .chart-item {
-        height: 250px;
+
+    .student-avatar {
+        width: 120px;
+        height: 150px;
     }
+
+    .chart-content {
+        height: 200px;
+        padding: 8px;
+    }
+
+    :deep(.el-col) {
+        margin-bottom: 16px;
+    }
+}
+
+/* Element Plus 组件样式覆盖 */
+:deep(.el-table) {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+:deep(.el-tag) {
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+:deep(.el-row) {
+    margin-bottom: 0 !important;
 }
 </style>

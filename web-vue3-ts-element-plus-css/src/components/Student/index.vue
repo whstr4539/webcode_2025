@@ -290,7 +290,6 @@
     </div>
   </div>
 </template>
-
 <script lang="ts" setup name="Student">
 import type { StudentData, StudentItem } from "~/domain/models/person";
 import { container } from '~/inverfiy.config';
@@ -301,7 +300,6 @@ import {
   User, UserFilled, Edit, Delete, Plus, Search, Download,
   Check, Close, Upload
 } from '@element-plus/icons-vue'
-
 const presenter = container.get<StudentPresenter>(ID_STUDENT_PRESENTER);
 let data = ref<StudentData>({ pagination: {} } as StudentData);
 let itemData = ref<StudentItem>({} as StudentItem);
@@ -310,58 +308,47 @@ let memberVisible = ref(false);
 let memberPersonId = ref(0);
 let introduceVisible = ref(false);
 let introducePersonId = ref(0);
-
 presenter.studentInit().then((res) => {
   data.value = res;
 });
-
 const handleChangePage = async (val: number) => {
   data.value.pagination.currentPage = val;
   await presenter.getStudentDataPage(data.value);
 };
-
 const doQuery = async () => {
   data.value.pagination.currentPage = 1;
   await presenter.getStudentDataPage(data.value);
 };
-
 const doExport = async () => {
   await presenter.doExport(data.value);
 };
-
 const addItem = async () => {
   itemData.value = presenter.addItem(data.value);
   editVisible.value = true;
 };
-
 const editItem = async (index: number) => {
   itemData.value = await presenter.editItem(data.value, index);
   editVisible.value = true;
 };
-
 const itemSubmit = async () => {
   await presenter.itemSubmit(itemData.value, data.value);
   editVisible.value = false;
 };
-
 const familyMember = async (personId: number) => {
   memberPersonId.value = personId;
   memberVisible.value = true;
 };
-
 const introduce = async (personId: number) => {
   introducePersonId.value = personId;
   introduceVisible.value = true;
   console.log("个人简介", introducePersonId.value);
 };
-
 const deleteItem = async (index: number) => {
   await presenter.deleteItem(data.value, index);
 };
-
 const onSuccessPhoto = async (res: any) => {
   await presenter.onSuccessPhoto(data.value, res);
 };
-</script>
 
+</script>
 <style lang="scss" scoped></style>

@@ -549,13 +549,14 @@ const imageUrl = [
     background: white;
     border-radius: 16px;
     padding: 20px;
-    border: 1px solid #eef2f7;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.1);
+    border: 1px solid rgba(102, 126, 234, 0.1);
     transition: all 0.3s ease;
-    height: 100%;
+    height: auto;
+    min-height: 420px;
 
     &:hover {
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 12px 40px rgba(102, 126, 234, 0.15);
         transform: translateY(-2px);
     }
 }
@@ -566,57 +567,98 @@ const imageUrl = [
     color: #2c3e50;
     margin: 0 0 20px 0;
     text-align: center;
-    padding-bottom: 15px;
-    border-bottom: 2px solid #f0f2f5;
 }
 
+/* 轮播图包装器 */
 .carousel-wrapper {
+    width: 100%;
+    height: 350px;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
+/* 轮播图样式 */
 .demo-carousel {
     border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    height: 350px;
+
+    :deep(.el-carousel__container) {
+        border-radius: 12px;
+        height: 350px;
+    }
+
+    :deep(.el-carousel__item) {
+        height: 350px;
+    }
+
+    :deep(.el-carousel__indicator button) {
+        background: rgba(102, 126, 234, 0.3);
+        width: 12px;
+        height: 4px;
+        border-radius: 2px;
+    }
+
+    :deep(.el-carousel__indicator.is-active button) {
+        background: #667eea;
+    }
+
+    :deep(.el-carousel__arrow) {
+        background: rgba(255, 255, 255, 0.8);
+        color: #667eea;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+    }
 }
 
 .carousel-item {
+    width: 100%;
+    height: 350px;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 100%;
     background: #f8f9fa;
+    border-radius: 12px;
+    overflow: hidden;
 }
 
 .carousel-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 8px;
+    object-position: center;
+    border-radius: 12px;
 }
 
+/* 视频样式 */
 .video-wrapper {
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    background: #000;
+    width: 100%;
+    height: 350px;
+    position: relative;
 }
 
 .demo-video {
     width: 100%;
     height: 350px;
-    object-fit: cover;
-    border-radius: 8px;
+    display: block;
+    object-fit: contain;
+    border-radius: 12px;
     background: #000;
 }
 
 /* 响应式设计 */
 @media (max-width: 768px) {
-    .intro-header {
-        padding: 30px 0;
-    }
-
     .header-title {
-        font-size: 28px;
+        font-size: 32px;
     }
 
     .header-subtitle {
@@ -624,26 +666,86 @@ const imageUrl = [
     }
 
     .content-wrapper {
-        padding: 15px 15px 30px;
+        padding: 20px 15px;
     }
 
     .features-grid {
         grid-template-columns: 1fr;
     }
 
-    .media-title {
-        font-size: 20px;
+    .tech-tags {
+        justify-content: center;
     }
 
+    .feature-item,
+    .requirement-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .media-card {
+        padding: 16px;
+        min-height: auto;
+    }
+
+    .demo-video,
     .demo-carousel,
-    .demo-video {
+    .video-wrapper,
+    .carousel-wrapper {
         height: 250px;
+    }
+
+    .carousel-item {
+        height: 250px;
+    }
+
+    :deep(.el-carousel__container) {
+        height: 250px;
+    }
+
+    :deep(.el-carousel__item) {
+        height: 250px;
+    }
+
+    .media-section {
+        .el-col {
+            margin-bottom: 20px;
+        }
     }
 }
 
-/* 主视图容器 */
-.main-view-container {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+    .system-intro-container {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    }
+
+    .feature-card {
+        background: #34495e;
+        border-color: rgba(255, 255, 255, 0.1);
+
+        :deep(.el-card__header) {
+            background: #2c3e50;
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+    }
+
+    .media-card {
+        background: #34495e;
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .card-title,
+    .header-title,
+    .media-title,
+    .section-title {
+        color: #ecf0f1;
+    }
+
+    .description,
+    .card-content {
+        color: #bdc3c7;
+    }
 }
 </style>

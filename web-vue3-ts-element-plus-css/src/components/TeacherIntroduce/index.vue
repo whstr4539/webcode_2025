@@ -519,7 +519,7 @@ const resizeChart = (): void => {
     text-align: center;
 }
 
-.person-avatar {
+.student-avatar {
     width: 160px;
     height: 200px;
     border-radius: 12px;
@@ -546,7 +546,7 @@ const resizeChart = (): void => {
 }
 
 /* 表单样式 */
-.base-table-form {
+.student-form {
     :deep(.el-form-item__label) {
         color: #606266;
         font-weight: 500;
@@ -685,7 +685,7 @@ const resizeChart = (): void => {
 }
 
 @media (max-width: 768px) {
-    .main-view-container {
+    .student-introduce-container {
         padding: 12px;
     }
 
@@ -695,7 +695,7 @@ const resizeChart = (): void => {
         padding: 16px;
     }
 
-    .person-avatar {
+    .student-avatar {
         width: 120px;
         height: 150px;
     }

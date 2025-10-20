@@ -154,7 +154,6 @@
         </div>
     </div>
 </template>
-
 <script lang="ts" setup name="Score">
 import type { ScoreData, ScoreItem } from "~/domain/models/teaching";
 import { container } from '~/inverfiy.config';
