@@ -18,9 +18,9 @@ export class ApproveServiceImpl implements IApproveService {
         });
         return res.data as StudentLeaveItem[];
     }
-    public async LeaveDelete(leaveId: number): Promise<DataResponse> {
+    public async LeaveDelete(studentLeaveId: number): Promise<DataResponse> {
         const res = await this.requestService.generalRequest("/api/studentLeave/leaveDelete", {
-            leaveId: leaveId,
+            studentLeaveId: studentLeaveId,
         });
         return res as DataResponse;
     }

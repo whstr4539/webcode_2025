@@ -148,7 +148,7 @@ public class StudentLeaveService {
         return CommonMethod.getReturnMessageOK();
     }
     public DataResponse studentLeaveDelete(DataRequest dataRequest) {
-        Integer leaveId = dataRequest.getInteger("leaveId");
+        Integer leaveId = dataRequest.getInteger("studentLeaveId");
         Optional<StudentLeave> op;
         StudentLeave s = null;
         if(leaveId != null) {
