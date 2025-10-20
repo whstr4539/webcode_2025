@@ -10,7 +10,6 @@ import {
     ID_PASSWORD_PRESENTER, ID_SYSTEM_INTRODUCE_PRESENTER, ID_STUDENT_INTRODUCE_PRESENTER,
     ID_STUDENT_PRESENTER, ID_FAMILY_MEMBER_PRESENTER,ID_TEACHER_PRESENTER,
     ID_COURSE_PRESENTER, ID_SCORE_PRESENTER,ID_STUDENT_LEAVE_PRESENTER,ID_SCHOLARSHIP_PRESENTER,
-    ID_VOLUNTEER_PRESENTER,
 } from './types';
 import { ILoginService } from '~/infrastructure/boundaries/login-service';
 import { LoginServiceImpl } from '~/infrastructure/services/login-service-impl';
@@ -56,7 +55,6 @@ import { ScorePresenter } from '~/domain/presenters/score-presenter';
 
 import { StudentLeavePresenter } from '~/domain/presenters/student-leave-presenter';
 import { ScholarshipPresenter } from '~/domain/presenters/scholarship-presenter'
-import { VolunteerPresenter } from '~/domain/presenters/volunteer-presenter'
 
 const container = new Container();
 container.bind<ILoginService>(ID_LOGIN_SERVICE).to(LoginServiceImpl).inSingletonScope();
@@ -91,6 +89,5 @@ container.bind<CoursePresenter>(ID_COURSE_PRESENTER).to(CoursePresenter).inSingl
 container.bind<ScorePresenter>(ID_SCORE_PRESENTER).to(ScorePresenter).inSingletonScope();
 container.bind<StudentLeavePresenter>(ID_STUDENT_LEAVE_PRESENTER).to(StudentLeavePresenter).inSingletonScope();
 container.bind<ScholarshipPresenter>(ID_SCHOLARSHIP_PRESENTER).to(ScholarshipPresenter).inSingletonScope();
-container.bind<VolunteerPresenter>(ID_VOLUNTEER_PRESENTER).to(VolunteerPresenter).inSingletonScope();
 
 export { container };

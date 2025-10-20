@@ -79,11 +79,6 @@ const routes = [
     name: "Scholarship",
     component: () => import("~/components/Scholarship/index.vue"),
   },
-  {
-    path: "/volunteer",
-    name: "Volunteer",
-    component: () => import("~/components/Volunteer/index.vue"),
-  },
 ];
 //路由创建
 const router = createRouter({
