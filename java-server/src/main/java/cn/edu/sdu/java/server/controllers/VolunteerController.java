@@ -84,15 +84,14 @@ public class VolunteerController {
     @PostMapping("/volunteerEditSave")
     public DataResponse volunteerEditSave(@RequestBody DataRequest dataRequest) {
         try {
-            // 前端发送的数据结构是 {data: {volunteer: volunteerData}}
+            // 前端发送的数据结构是 {volunteer: volunteerData}
             // 直接获取volunteer参数
-            Object volunteerObj = dataRequest.get("volunteer");
-            if (volunteerObj == null) {
+            Map<String, Object> volunteerMap = dataRequest.getMap("volunteer");
+            if (volunteerMap == null) {
                 return CommonMethod.getReturnMessageError("参数错误：volunteer不能为空");
             }
 
             // 将Map转换为Volunteer对象
-            Map<String, Object> volunteerMap = (Map<String, Object>) volunteerObj;
             Volunteer volunteer = new Volunteer();
 
             // 设置Volunteer对象的属性
