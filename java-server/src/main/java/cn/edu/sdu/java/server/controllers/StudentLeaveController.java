@@ -41,5 +41,9 @@ public class StudentLeaveController {
     public DataResponse studentLeaveCheck(@Valid @RequestBody DataRequest dataRequest) {
         return studentLeaveService.studentLeaveCheck(dataRequest);
     }
+    @PostMapping("/leaveDelete")
+    public DataResponse studentLeaveDelete(@Valid @RequestBody DataRequest dataRequest) {
+        return studentLeaveService.studentLeaveDelete(dataRequest);
+    }
 
 }

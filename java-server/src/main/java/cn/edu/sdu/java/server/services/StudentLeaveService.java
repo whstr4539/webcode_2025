@@ -147,4 +147,17 @@ public class StudentLeaveService {
         studentLeaveRepository.save(sl);
         return CommonMethod.getReturnMessageOK();
     }
+    public DataResponse studentLeaveDelete(DataRequest dataRequest) {
+        Integer leaveId = dataRequest.getInteger("studentLeaveId");
+        Optional<StudentLeave> op;
+        StudentLeave s = null;
+        if(leaveId != null) {
+            op= studentLeaveRepository.findById(leaveId);
+            if(op.isPresent()) {
+                s = op.get();
+                studentLeaveRepository.delete(s);
+            }
+        }
+        return CommonMethod.getReturnMessageOK();
+    }
 }
