@@ -33,7 +33,7 @@ export class StudentLeavePresenter {
         data.dataList = await this.service.getStudentLeaveList(data.search, data.state);
     }
     public addItem(data: StudentLeaveData): StudentLeaveItem {
-        let item = { leaveId: 0, studentNum: "", studentName: "", state: 0, reason: "", teacherNum: "", teacherName: "", leaveDate: "", studentId: 0, teacherId: 0 } as StudentLeaveItem;
+        let item = { studentLeaveId: 0, studentNum: "", studentName: "", state: 0, reason: "", teacherNum: "", teacherName: "", leaveDate: "", studentId: 0, teacherId: 0 } as StudentLeaveItem;
         return item;
     }
     public editItem(data: StudentLeaveData, index: number): StudentLeaveItem {
@@ -59,7 +59,7 @@ export class StudentLeavePresenter {
         if (!result) {
             return;
         }
-        const res = await this.service.LeaveDelete(data.dataList[index].leaveId);
+        const res = await this.service.LeaveDelete(data.dataList[index].studentLeaveId);
         if (res.code == 0) {
             this.messageService.success("删除成功");
             data.dataList.splice(index, 1);

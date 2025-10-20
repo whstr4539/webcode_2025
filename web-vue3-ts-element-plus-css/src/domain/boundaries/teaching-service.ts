@@ -10,4 +10,7 @@ export interface ITeachingService {
     getScoreList(personId: number | null, courseId: number | null): Promise<[]>;
     scoreSave(scoreId: number | null, personId: number, courseId: number, mark: number): Promise<DataResponse>;
     scoreDelete(scoreId: number): Promise<DataResponse>;
+    getScholarshipList(personId: number | null, scholarshipTypeId: number | null, academicYear: string | undefined): Promise<[]>;
+    scholarshipDelete(scholarshipTypeId: number): Promise<DataResponse>;
+    scholarshipSave(scholarshipTypeId: number, personId: number): Promise<DataResponse>;
 }
