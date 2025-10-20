@@ -87,7 +87,6 @@ export class TeachingServiceImpl implements ITeachingService {
         });
         return res as DataResponse;
     }
-    // 获取奖学金列表后台数据请求方法
     public async getScholarshipList(
         personId: number | null,
         scholarshipTypeId: number | null,
@@ -110,10 +109,16 @@ export class TeachingServiceImpl implements ITeachingService {
     public async scholarshipSave(
         scholarshipTypeId: number,
         personId: number,
+        amount: number,
+        academicYear: string,
+        scholarshipName?: string
     ): Promise<DataResponse> {
         const res = await this.requestService.generalRequest("/api/scholarship/scholarshipSave", {
             scholarshipTypeId: scholarshipTypeId,
             personId: personId,
+            amount: amount,
+            academicYear: academicYear,
+            scholarshipName: scholarshipName
         });
         if (!res) {
             // 当API请求失败时返回默认响应

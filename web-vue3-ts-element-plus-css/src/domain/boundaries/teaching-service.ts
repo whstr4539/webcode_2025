@@ -11,6 +11,6 @@ export interface ITeachingService {
     scoreSave(scoreId: number | null, personId: number, courseId: number, mark: number): Promise<DataResponse>;
     scoreDelete(scoreId: number): Promise<DataResponse>;
     getScholarshipList(personId: number | null, scholarshipTypeId: number | null, academicYear?: string): Promise<[]>;
-    scholarshipSave(scholarshipTypeId: number, personId: number): Promise<DataResponse>;
+    scholarshipSave(scholarshipTypeId: number, personId: number, amount: number, academicYear: string, scholarshipName?: string): Promise<DataResponse>;
     scholarshipDelete(scholarshipTypeId: number): Promise<DataResponse>;
 }

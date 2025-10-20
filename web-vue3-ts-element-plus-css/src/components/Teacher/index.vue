@@ -1,5 +1,28 @@
 <template>
   <div class="main-view-container">
+    <el-dialog v-model="memberVisible" :close-on-click-modal="false" width="70%" class="custom-dialog" destroy-on-close>
+      <template #header>
+        <div class="dialog-header">
+          <div class="header-icon">
+            <el-icon>
+              <UserFilled />
+            </el-icon>
+          </div>
+          <h3 class="dialog-title">家庭成员信息</h3>
+        </div>
+      </template>
+      <FamilyMember :personId="memberPersonId" />
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button type="info" plain @click="memberVisible = false" class="dialog-btn">
+            <el-icon>
+              <Close />
+            </el-icon>
+            关闭
+          </el-button>
+        </div>
+      </template>
+    </el-dialog>
     <el-dialog v-model="introduceVisible" :close-on-click-modal="false" width="90%" class="custom-dialog"
       destroy-on-close>
       <template #header>
@@ -205,6 +228,12 @@
                   </el-icon>
                   基本信息
                 </el-button>
+                <el-button type="warning" size="small" @click="familyMember(scope.row.personId)" class="table-btn">
+                  <el-icon>
+                    <UserFilled />
+                  </el-icon>
+                  家庭成员
+                </el-button>
                 <el-button type="info" size="small" @click="introduce(scope.row.personId)" class="table-btn">
                   <el-icon>
                     <User />
@@ -294,6 +323,10 @@ const deleteItem = async (index: number) => {
 };
 const onSuccessPhoto = async (res: any) => {
   await presenter.onSuccessPhoto(data.value, res);
+};
+const familyMember = async (personId: number) => {
+  memberPersonId.value = personId;
+  memberVisible.value = true;
 };
 </script>
 <style lang="scss" scoped></style>

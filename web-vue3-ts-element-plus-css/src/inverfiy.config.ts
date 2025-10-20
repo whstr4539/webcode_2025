@@ -8,7 +8,7 @@ import {
     ID_DICTIONARY_MANAGE_PRESENTER, ID_MENU_MANAGE_PRESENTER,
     ID_PASSWORD_PRESENTER, ID_SYSTEM_INTRODUCE_PRESENTER, ID_STUDENT_INTRODUCE_PRESENTER,
     ID_STUDENT_PRESENTER, ID_FAMILY_MEMBER_PRESENTER,ID_TEACHER_PRESENTER,
-    ID_COURSE_PRESENTER, ID_SCORE_PRESENTER, ID_SCHOLARSHIP_PRESENTER, ID_STUDENT_LEAVE_PRESENTER,
+    ID_COURSE_PRESENTER, ID_SCORE_PRESENTER,ID_STUDENT_LEAVE_PRESENTER,ID_SCHOLARSHIP_PRESENTER,
 } from './types';
 import { ILoginService } from '~/infrastructure/boundaries/login-service';
 import { LoginServiceImpl } from '~/infrastructure/services/login-service-impl';
@@ -51,8 +51,8 @@ import { FamilyMemberPresenter } from '~/domain/presenters/family-member-present
 
 import { CoursePresenter } from '~/domain/presenters/course-presenter';
 import { ScorePresenter } from '~/domain/presenters/score-presenter';
-import { ScholarshipPresenter } from '~/domain/presenters/scholarship-presenter';
 import { StudentLeavePresenter } from '~/domain/presenters/student-leave-presenter';
+import { ScholarshipPresenter } from '~/domain/presenters/scholarship-presenter'
 
 
 const container = new Container();

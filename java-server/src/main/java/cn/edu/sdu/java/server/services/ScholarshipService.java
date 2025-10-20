@@ -58,20 +58,28 @@ public class ScholarshipService {
             }
         return CommonMethod.getReturnData(dataList);
     }
-    public DataResponse scholarshipSave(DataRequest dataRequest){
+    public DataResponse scholarshipSave(DataRequest dataRequest) {
         Integer personId = dataRequest.getInteger("personId");
         Integer scholarshipTypeId = dataRequest.getInteger("scholarshipTypeId");
+        Integer amount = dataRequest.getInteger("amount");
+        String academicYear = dataRequest.getString("academicYear");
+        String scholarshipName = dataRequest.getString("scholarshipName");
+        Integer scholarshipId = dataRequest.getInteger("scholarshipId");
         Optional<Scholarship> op;
         Scholarship s = null;
-        if(scholarshipTypeId != null) {
-            op= scholarshipRepository.findById(scholarshipTypeId);
+        if(scholarshipId != null) {
+            op = scholarshipRepository.findById(scholarshipId);
             if(op.isPresent())
                 s = op.get();
         }
-        if(s==null){
+        if(s == null) {
             s = new Scholarship();
             s.setStudent(studentRepository.findById(personId).get());
         }
+        s.setScholarshipTypeId(scholarshipTypeId);
+        s.setAmount(amount);
+        s.setAcademicYear(academicYear);
+        s.setScholarshipName(scholarshipName);
         scholarshipRepository.save(s);
         return CommonMethod.getReturnMessageOK();
     }

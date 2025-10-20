@@ -48,16 +48,13 @@ export class ScholarshipPresenter{
     }
     public async getScholarshipList(data: ScholarshipData): Promise<void> {
         try {
-            // 获取奖学金列表数据，包含学年筛选条件
             data.dataList = await this.service.getScholarshipList(data.personId, data.scholarshipTypeId, data.academicYear);
             if (!data.dataList) {
                 data.dataList = [];
             }
             
-            // 将 scholarshipTypeId 转换为 scholarshipName
             if (data.dataList.length > 0 && data.scholarshipTypeList && data.scholarshipTypeList.length > 0) {
                 data.dataList = data.dataList.map(item => {
-                    // 查找对应的奖学金类型名称
                     const scholarshipType = data.scholarshipTypeList.find(
                         type => type.id === item.scholarshipTypeId
                     );
@@ -75,7 +72,7 @@ export class ScholarshipPresenter{
         }
     }
     public addItem(data: ScholarshipData): ScholarshipItem {
-            let item = { personId: 0, scholarshipTypeId: 0 } as ScholarshipItem;
+            let item = { personId: 0, scholarshipTypeId: 0, amount: 0, academicYear: '' } as ScholarshipItem;
             return item;
         }
          public editItem(data: ScholarshipData, index: number): ScholarshipItem {
@@ -84,7 +81,19 @@ export class ScholarshipPresenter{
             }
             public async itemSubmit(item: ScholarshipItem, data: ScholarshipData): Promise<void> {
                     try {
-                        const res = await this.service.scholarshipSave(item.scholarshipTypeId, item.personId);
+                        const amount = item.amount || 0;
+                        const academicYear = item.academicYear || '';
+                        // 获取奖学金名称
+                        let scholarshipName = item.scholarshipName || '';
+                        if (!scholarshipName && data.scholarshipTypeList && data.scholarshipTypeList.length > 0) {
+                            const scholarshipType = data.scholarshipTypeList.find(
+                                type => type.id === item.scholarshipTypeId
+                            );
+                            if (scholarshipType) {
+                                scholarshipName = scholarshipType.title;
+                            }
+                        }
+                        const res = await this.service.scholarshipSave(item.scholarshipTypeId, item.personId, amount, academicYear, scholarshipName);
                         if (res && res.code == 0) {
                             this.messageService.success("添加修改成功");
                             this.getScholarshipList(data);

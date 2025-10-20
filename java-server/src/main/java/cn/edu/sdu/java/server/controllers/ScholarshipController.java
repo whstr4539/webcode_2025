@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/scholarship")
 public class ScholarshipController {
-    public final ScholarshipService scholarshipService;
+    private final ScholarshipService scholarshipService;
     public ScholarshipController(ScholarshipService scholarshipService){
         this.scholarshipService = scholarshipService;
     }
