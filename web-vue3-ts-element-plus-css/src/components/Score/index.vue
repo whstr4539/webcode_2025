@@ -1,6 +1,6 @@
 <template>
     <div class="main-view-container">
-        <!-- 成绩编辑对话框 -->
+        
         <el-dialog v-model="editVisible" :close-on-click-modal="false" width="50%" class="custom-dialog"
             destroy-on-close>
             <template #header>
@@ -52,9 +52,9 @@
             </template>
         </el-dialog>
 
-        <!-- 主要内容区域 -->
+        
         <div class="main-content">
-            <!-- 页面头部 -->
+            
             <div class="page-header">
                 <div class="header-content">
                     <div class="header-icon">
@@ -66,7 +66,7 @@
                 </div>
             </div>
 
-            <!-- 操作栏 -->
+            
             <div class="action-bar">
                 <div class="action-left">
                     <el-button type="success" @click="addItem()" class="action-btn add-btn">
@@ -102,7 +102,7 @@
                 </div>
             </div>
 
-            <!-- 数据表格 -->
+            
             <div class="table-container">
                 <el-table :data="data.dataList" stripe class="base-table-table">
                     <el-table-column label="序号" width="70">
@@ -207,7 +207,7 @@ const deleteItem = async (index: number) => {
 </script>
 
 <style lang="scss" scoped>
-/* 成绩标签样式 */
+
 .score-tag {
     font-weight: 600;
     font-size: 12px;

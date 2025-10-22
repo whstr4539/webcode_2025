@@ -25,7 +25,7 @@ code {
 }
 // ====================基础数据表界面样式====================
 
-/* 主容器样式 */
+
 .main-view-container {
   padding: 20px;
   min-height: auto;
@@ -33,7 +33,7 @@ code {
   overflow: visible;
 }
 
-/* 主要内容区域 */
+
 .main-content {
   background: #ffffff;
   border-radius: 12px;
@@ -42,7 +42,7 @@ code {
   overflow: hidden;
 }
 
-/* 页面头部 */
+
 .page-header {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   padding: 20px 24px;
@@ -75,7 +75,7 @@ code {
   }
 }
 
-/* 操作栏样式 */
+
 .action-bar {
   display: flex;
   justify-content: space-between;
@@ -247,7 +247,7 @@ code {
   }
 }
 
-/* 表格容器 */
+
 .table-container {
   padding: 24px;
 
@@ -272,7 +272,7 @@ code {
   }
 }
 
-/* 表格样式 */
+
 .base-table-table {
   border-radius: 8px;
   overflow: hidden;
@@ -312,7 +312,7 @@ code {
   }
 }
 
-/* 序号样式 */
+
 .sequence-number {
   width: 28px;
   height: 28px;
@@ -326,7 +326,7 @@ code {
   font-weight: 600;
 }
 
-/* 表格操作按钮 */
+
 .table-actions {
   display: flex;
   flex-wrap: wrap;
@@ -352,7 +352,7 @@ code {
   }
 }
 
-/* 分页器样式 */
+
 .pagination-container {
   display: flex;
   justify-content: center;
@@ -402,7 +402,7 @@ code {
   }
 }
 
-/* 对话框样式 */
+
 :deep(.custom-dialog) {
   .el-dialog__header {
     padding: 0;
@@ -492,7 +492,7 @@ code {
   }
 }
 
-/* 编辑表单样式 */
+
 .edit-form-container {
   padding: 24px;
   background: #ffffff;
@@ -543,7 +543,7 @@ code {
 }
 
 
-/* 按钮样式优化 */
+
 :deep(.el-button) {
     border-radius: 6px;
     font-weight: 500;
@@ -576,7 +576,7 @@ code {
     }
 }
 
-/* 照片容器 */
+
 .photo-container {
   text-align: center;
 }
@@ -639,7 +639,7 @@ code {
     padding: 16px;
     border: 1px solid #f0f2f5;
 }
-/* 自定义树形组件样式 */
+
 .custom-tree {
     background: transparent;
 
@@ -686,7 +686,7 @@ code {
     }
 }
 
-/* 树节点样式 */
+
 .tree-node {
     display: flex;
     align-items: center;
@@ -716,7 +716,7 @@ code {
     }
 }
 
-/* 树形结构容器 */
+
 .custom-tree-container {
     background: white;
     border-radius: 12px;
@@ -747,7 +747,7 @@ code {
     }
 }
 
-/* 自定义树节点样式 */
+
 .custom-tree-node {
     flex: 1;
     display: flex;
@@ -795,7 +795,7 @@ code {
     }
 }
 
-/* 空状态样式 */
+
 .empty-state {
     display: flex;
     flex-direction: column;
@@ -841,7 +841,7 @@ code {
 
 
 
-/* 响应式设计 */
+
 @media (max-width: 1200px) {
   .action-bar {
     flex-direction: column;
@@ -914,7 +914,7 @@ code {
   }
 }
 
-/* Element Plus 组件样式覆盖 */
+
 :deep(.el-button) {
   border-radius: 6px;
   font-weight: 500;

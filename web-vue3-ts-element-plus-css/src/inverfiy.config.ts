@@ -4,12 +4,11 @@ import {
     ID_APP_PRESENTER,
     ID_BASE_SERVICE,
     ID_MAIN_PAGE_PRESENTER,
-    ID_INFO_SERVICE, ID_SYSTEM_SERVICE, ID_PERSON_SERVICE, ID_TEACHING_SERVICE, ID_APPROVE_SERVICE, ID_VOLUNTEER_SERVICE,
+    ID_INFO_SERVICE, ID_SYSTEM_SERVICE, ID_PERSON_SERVICE, ID_TEACHING_SERVICE,
     ID_DICTIONARY_MANAGE_PRESENTER, ID_MENU_MANAGE_PRESENTER,
     ID_PASSWORD_PRESENTER, ID_SYSTEM_INTRODUCE_PRESENTER, ID_STUDENT_INTRODUCE_PRESENTER,
-    ID_STUDENT_PRESENTER, ID_FAMILY_MEMBER_PRESENTER, ID_TEACHER_PRESENTER,
-    ID_COURSE_PRESENTER, ID_SCORE_PRESENTER, ID_STUDENT_LEAVE_PRESENTER, ID_SCHOLARSHIP_PRESENTER,
-    ID_VOLUNTEER_PRESENTER,
+    ID_STUDENT_PRESENTER, ID_FAMILY_MEMBER_PRESENTER,ID_TEACHER_PRESENTER,
+    ID_COURSE_PRESENTER, ID_SCORE_PRESENTER,
 } from './types';
 import { ILoginService } from '~/infrastructure/boundaries/login-service';
 import { LoginServiceImpl } from '~/infrastructure/services/login-service-impl';
@@ -36,10 +35,6 @@ import { IPersonService } from '~/domain/boundaries/person-service';
 import { PersonServiceImpl } from '~/domain/services/person-service-impl';
 import { ITeachingService } from '~/domain/boundaries/teaching-service';
 import { TeachingServiceImpl } from '~/domain/services/teaching-service-impl';
-import { IApproveService } from '~/domain/boundaries/approve-service';
-import { ApproveServiceImpl } from '~/domain/services/approve-service-impl';
-import { IVolunteerService } from '~/domain/boundaries/volunteer-service';
-import { VolunteerServiceImpl } from '~/domain/services/volunteer-service-impl';
 
 import { DictionaryManagePresenter } from '~/domain/presenters/dictionary-manage-presenter';
 import { MenuManagePresenter } from '~/domain/presenters/menu-manage-presenter';
@@ -54,9 +49,11 @@ import { FamilyMemberPresenter } from '~/domain/presenters/family-member-present
 
 import { CoursePresenter } from '~/domain/presenters/course-presenter';
 import { ScorePresenter } from '~/domain/presenters/score-presenter';
-import { StudentLeavePresenter } from '~/domain/presenters/student-leave-presenter';
-import { ScholarshipPresenter } from '~/domain/presenters/scholarship-presenter';
-import { VolunteerPresenter } from '~/domain/presenters/volunteer-presenter';
+import { ID_FORUM_SERVICE } from './types';
+import { IForumService } from '~/infrastructure/boundaries/forum-service';
+import { ForumServiceImpl } from '~/infrastructure/services/forum-service-impl';
+import { ID_FORUM_PRESENTER } from './types';
+import { ForumPresenter } from '~/domain/presenters/forum-presenter';
 
 
 const container = new Container();
@@ -75,8 +72,6 @@ container.bind<IInfoService>(ID_INFO_SERVICE).to(InfoServiceImpl).inSingletonSco
 container.bind<ISystemService>(ID_SYSTEM_SERVICE).to(SystemServiceImpl).inSingletonScope();
 container.bind<IPersonService>(ID_PERSON_SERVICE).to(PersonServiceImpl).inSingletonScope();
 container.bind<ITeachingService>(ID_TEACHING_SERVICE).to(TeachingServiceImpl).inSingletonScope();
-container.bind<IApproveService>(ID_APPROVE_SERVICE).to(ApproveServiceImpl).inSingletonScope();
-container.bind<IVolunteerService>(ID_VOLUNTEER_SERVICE).to(VolunteerServiceImpl).inSingletonScope();
 
 container.bind<DictionaryManagePresenter>(ID_DICTIONARY_MANAGE_PRESENTER).to(DictionaryManagePresenter).inSingletonScope();
 container.bind<MenuManagePresenter>(ID_MENU_MANAGE_PRESENTER).to(MenuManagePresenter).inSingletonScope();
@@ -91,11 +86,7 @@ container.bind<FamilyMemberPresenter>(ID_FAMILY_MEMBER_PRESENTER).to(FamilyMembe
 
 container.bind<CoursePresenter>(ID_COURSE_PRESENTER).to(CoursePresenter).inSingletonScope();
 container.bind<ScorePresenter>(ID_SCORE_PRESENTER).to(ScorePresenter).inSingletonScope();
-container.bind<ScholarshipPresenter>(ID_SCHOLARSHIP_PRESENTER).to(ScholarshipPresenter).inSingletonScope();
-
-container.bind<StudentLeavePresenter>(ID_STUDENT_LEAVE_PRESENTER).to(StudentLeavePresenter).inSingletonScope();
-
-container.bind<VolunteerPresenter>(ID_VOLUNTEER_PRESENTER).to(VolunteerPresenter).inSingletonScope();
-
+container.bind<IForumService>(ID_FORUM_SERVICE).to(ForumServiceImpl).inSingletonScope();
+container.bind<ForumPresenter>(ID_FORUM_PRESENTER).to(ForumPresenter).inSingletonScope();
 
 export { container };

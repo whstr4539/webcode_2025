@@ -70,19 +70,19 @@ const routes = [
     component: () => import("~/components/Score/index.vue"),
   },
   {
-    path: "/studentLeave",
-    name: "StudentLeave",
-    component: () => import("~/components/StudentLeave/index.vue"),
+    path: "/forum",
+    name: "Forum",
+    component: () => import("~/components/Forum/PostList.vue"),
   },
   {
-    path: "/scholarship",
-    name: "Scholarship",
-    component: () => import("~/components/Scholarship/index.vue"),
+    path: "/forum/new",
+    name: "ForumNew",
+    component: () => import("~/components/Forum/PostDetail.vue"),
   },
   {
-    path: "/volunteer",
-    name: "Volunteer",
-    component: () => import("~/components/Volunteer/index.vue"),
+    path: "/forum/:id",
+    name: "ForumDetail",
+    component: () => import("~/components/Forum/PostDetail.vue"),
   },
 ];
 //路由创建

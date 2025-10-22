@@ -17,14 +17,9 @@ public class StudentLeaveController {
         this.studentLeaveService = studentLeaveService;
     }
     @PostMapping("/getTeacherItemOptionList")
-    @PreAuthorize("hasRole('STUDENT') or hasRole('ADMIN')  or hasRole('TEACHER')")
+    @PreAuthorize("hasRole('STUDENT')")
     public OptionItemList getTeacherItemOptionList(@Valid @RequestBody DataRequest dataRequest) {
         return studentLeaveService.getTeacherItemOptionList(dataRequest);
-    }
-    @PostMapping("/getStudentItemOptionList")
-    @PreAuthorize("hasRole('STUDENT') or hasRole('ADMIN')  or hasRole('TEACHER')")
-    public OptionItemList getStudentItemOptionList(@Valid @RequestBody DataRequest dataRequest) {
-        return studentLeaveService.getStudentItemOptionList(dataRequest);
     }
     @PostMapping("/getStudentLeaveList")
     @PreAuthorize("hasRole('STUDENT') or hasRole('ADMIN')  or hasRole('TEACHER')")
@@ -32,7 +27,7 @@ public class StudentLeaveController {
         return studentLeaveService.getStudentLeaveList(dataRequest);
     }
     @PostMapping("/studentLeaveSave")
-    @PreAuthorize("hasRole('STUDENT') or hasRole('ADMIN')")
+    @PreAuthorize("hasRole('STUDENT') ")
     public DataResponse studentLeaveSave(@Valid @RequestBody DataRequest dataRequest) {
         return studentLeaveService.studentLeaveSave(dataRequest);
     }
@@ -40,10 +35,6 @@ public class StudentLeaveController {
     @PreAuthorize("hasRole('ADMIN')  or hasRole('TEACHER')")
     public DataResponse studentLeaveCheck(@Valid @RequestBody DataRequest dataRequest) {
         return studentLeaveService.studentLeaveCheck(dataRequest);
-    }
-    @PostMapping("/leaveDelete")
-    public DataResponse studentLeaveDelete(@Valid @RequestBody DataRequest dataRequest) {
-        return studentLeaveService.studentLeaveDelete(dataRequest);
     }
 
 }

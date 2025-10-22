@@ -122,7 +122,8 @@ public class TeacherService {
     public DataResponse teacherEditSave(DataRequest dataRequest) {
         Integer personId = dataRequest.getInteger("personId");
         Map<String,Object> form = dataRequest.getMap("form");//参数获取Map对象
-        String num = CommonMethod.getString(form, "num");  //Map 获取属性的值
+        Map<String,Object>person=(Map<String, Object>) form.get("person");
+        String num = CommonMethod.getString(person, "num");  //Map 获取属性的值
         Teacher t= null;
         Person p;
         User u;
@@ -172,14 +173,14 @@ public class TeacherService {
             }
             p.setNum(num);  //设置属性
         }
-        p.setName(CommonMethod.getString(form, "name"));
-        p.setDept(CommonMethod.getString(form, "dept"));
-        p.setCard(CommonMethod.getString(form, "card"));
-        p.setGender(CommonMethod.getString(form, "gender"));
-        p.setBirthday(CommonMethod.getString(form, "birthday"));
-        p.setEmail(CommonMethod.getString(form, "email"));
-        p.setPhone(CommonMethod.getString(form, "phone"));
-        p.setAddress(CommonMethod.getString(form, "address"));
+        p.setName(CommonMethod.getString(person, "name"));
+        p.setDept(CommonMethod.getString(person, "dept"));
+        p.setCard(CommonMethod.getString(person, "card"));
+        p.setGender(CommonMethod.getString(person, "gender"));
+        p.setBirthday(CommonMethod.getString(person, "birthday"));
+        p.setEmail(CommonMethod.getString(person, "email"));
+        p.setPhone(CommonMethod.getString(person, "phone"));
+        p.setAddress(CommonMethod.getString(person, "address"));
         personRepository.save(p);  // 修改保存人员信息
         t.setDegree(CommonMethod.getString(form, "degree"));
         t.setTitle(CommonMethod.getString(form, "title"));

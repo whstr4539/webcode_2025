@@ -41,19 +41,20 @@ export class TeacherPresenter {
     }
     public addItem(data: TeacherData): TeacherItem {
         let item = {} as TeacherItem;
+        item.person={} as PersonItem;
         data.currentIndex = -1;
         return item;
     }
     public async editItem(data: TeacherData, index: number): Promise<TeacherItem> {
         let item = { ...data.dataList[index] } as TeacherItem;
         data.currentIndex = index;
-        data.birthday = this.commService.getDateFromStr(item.birthday);
+        data.birthday = this.commService.getDateFromStr(item.person.birthday);
         const res = await this.infoService.getPhotoImageStr("photo/" + item.personId + ".jpg");
         data.imgStr = res.data;
         return item;
     }
     public async itemSubmit(item: TeacherItem, data: TeacherData): Promise<void> {
-        item.birthday = this.commService.formatDate(data.birthday);
+        item.person.birthday = this.commService.formatDate(data.birthday);
         const res = await this.service.teacherEditSave(item.personId, item);
         if (res.code == 0) {
             let personId = res.data;

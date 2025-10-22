@@ -1,6 +1,6 @@
 <template>
     <div class="main-view-container">
-        <!-- 个人信息卡片 -->
+        
         <div class="info-card">
             <div class="card-header">
                 <div class="header-icon">
@@ -94,7 +94,7 @@
             </div>
         </div>
 
-        <!-- 成绩记录卡片 -->
+        
         <div class="score-card">
             <div class="card-header">
                 <div class="header-icon">
@@ -135,7 +135,7 @@
             </div>
         </div>
 
-        <!-- 数据分析卡片 -->
+        
         <div class="charts-card">
             <div class="card-header">
                 <div class="header-icon">
@@ -449,7 +449,7 @@ const resizeChart = (): void => {
 
 </script>
 <style lang="scss" scoped>
-/* 卡片通用样式 */
+
 .info-card,
 .score-card,
 .charts-card {
@@ -467,7 +467,7 @@ const resizeChart = (): void => {
     }
 }
 
-/* 卡片头部样式 */
+
 .card-header {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     padding: 16px 24px;
@@ -497,7 +497,7 @@ const resizeChart = (): void => {
     }
 }
 
-/* 个人信息卡片内容 */
+
 .info-content {
     padding: 24px;
     display: flex;
@@ -545,7 +545,7 @@ const resizeChart = (): void => {
     background-clip: text;
 }
 
-/* 表单样式 */
+
 .student-form {
     :deep(.el-form-item__label) {
         color: #606266;
@@ -576,7 +576,7 @@ const resizeChart = (): void => {
     }
 }
 
-/* 成绩表格样式 */
+
 .table-container {
     padding: 24px;
 }
@@ -620,7 +620,7 @@ const resizeChart = (): void => {
     font-weight: 600;
 }
 
-/* 图表区域样式 */
+
 .charts-container {
     padding: 24px;
 }
@@ -658,7 +658,7 @@ const resizeChart = (): void => {
     background: #ffffff;
 }
 
-/* 图表容器样式 */
+
 #myChartBar,
 #myChartPie,
 #myChartLine {
@@ -666,7 +666,7 @@ const resizeChart = (): void => {
     border-radius: 8px;
 }
 
-/* 响应式设计 */
+
 @media (max-width: 1200px) {
     .info-content {
         flex-direction: column;
@@ -710,7 +710,7 @@ const resizeChart = (): void => {
     }
 }
 
-/* Element Plus 组件样式覆盖 */
+
 :deep(.el-table) {
     border-radius: 8px;
     overflow: hidden;
