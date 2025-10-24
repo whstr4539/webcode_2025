@@ -10,7 +10,7 @@
           <el-input type="password" v-model="loginReq.password" placeholder="请输入密码" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" class="login-button" @click="loginSubmit">登录</el-button>
+          <el-button type="primary" class="login-button" @click="loginSubmit()">登录</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -19,7 +19,7 @@
 
 <script lang="ts" setup>
 import { container } from '~/inverfiy.config';
-import { ID_APP_PRESENTER } from '~/types';
+import { ID_APP_PRESENTER, ID_LOGIN_SERVICE } from '~/types';
 import { AppPresenter } from "~/infrastructure/presenters/app-presenter";
 import { reactive } from 'vue';
 import { LoginRequest } from './infrastructure/models/login';

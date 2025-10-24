@@ -60,6 +60,21 @@ const routes = [
     component: () => import("~/components/Teacher/index.vue"),
   },
   {
+    path: "/studentLeave",
+    name: "StudentLeave",
+    component: () => import("~/components/StudentLeave/index.vue"),
+  },
+  {
+    path: "/scholarship",
+    name: "Scholarship",
+    component: () => import("~/components/Scholarship/index.vue"),
+  },
+  {
+    path: "/volunteer",
+    name: "Volunteer",
+    component: () => import("~/components/Volunteer/index.vue"),
+  },
+  {
     path: "/course",
     name: "Course",
     component: () => import("~/components/Course/index.vue"),

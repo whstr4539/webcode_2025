@@ -31,6 +31,7 @@ declare module 'vue' {
     ElIcon: typeof import('element-plus/es')['ElIcon']
     ElImage: typeof import('element-plus/es')['ElImage']
     ElInput: typeof import('element-plus/es')['ElInput']
+    ElInputNumber: typeof import('element-plus/es')['ElInputNumber']
     ElMain: typeof import('element-plus/es')['ElMain']
     ElMenu: typeof import('element-plus/es')['ElMenu']
     ElMenuItem: typeof import('element-plus/es')['ElMenuItem']
@@ -55,11 +56,15 @@ declare module 'vue' {
     PostList: typeof import('./components/Forum/PostList.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    Scholarship: typeof import('./components/Scholarship/index.vue')['default']
     Score: typeof import('./components/Score/index.vue')['default']
     Student: typeof import('./components/Student/index.vue')['default']
     StudentIntroduce: typeof import('./components/StudentIntroduce/index.vue')['default']
+    StudentLeave: typeof import('./components/StudentLeave/index.vue')['default']
     SystemIntroduce: typeof import('./components/SystemIntroduce/index.vue')['default']
+    StudentLeave: typeof import('./components/StudentLeave/index.vue')['default']
     Teacher: typeof import('./components/Teacher/index.vue')['default']
     TeacherIntroduce: typeof import('./components/TeacherIntroduce/index.vue')['default']
+    Volunteer: typeof import('./components/Volunteer/index.vue')['default']
   }
 }

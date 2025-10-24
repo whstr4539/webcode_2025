@@ -19,6 +19,7 @@
                                 <el-dropdown-menu>
                                     <el-dropdown-item @click="changeUser('ROLE_ADMIN')">管理员</el-dropdown-item>
                                     <el-dropdown-item @click="changeUser('ROLE_STUDENT')">学生</el-dropdown-item>
+                                    <el-dropdown-item @click="changeUser('ROLE_TEACHER')">教师</el-dropdown-item>
                                 </el-dropdown-menu>
                             </template>
                         </el-dropdown>
