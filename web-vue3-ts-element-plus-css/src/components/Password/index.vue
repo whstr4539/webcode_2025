@@ -1,7 +1,7 @@
 <template>
     <div class="password-container">
         <div class="password-card">
-            
+            <!-- 页面标题 -->
             <div class="password-header">
                 <div class="header-icon">
                     <el-icon>
@@ -11,14 +11,14 @@
                 <h2 class="header-title">修改密码</h2>
             </div>
 
-            
+            <!-- 密码要求提示 -->
             <div class="password-notice">
                 <el-alert title="密码安全要求" description="密码需包含三种字符类型（大小写字母、数字、特殊字符）及以上，且密码长度为8-20位" type="info"
                     :closable="false" show-icon>
                 </el-alert>
             </div>
 
-            
+            <!-- 密码修改表单 -->
             <el-form :model="data" :rules="rules" ref="passwordForm" label-width="100px" class="password-form"
                 size="large">
 
@@ -203,7 +203,7 @@ const reset = async () => {
 </script>
 
 <style lang="scss" scoped>
-
+/* 主容器样式 */
 .password-container {
     min-height: auto;
     padding: 20px;
@@ -215,7 +215,7 @@ const reset = async () => {
     overflow: visible;
 }
 
-
+/* 密码修改卡片 */
 .password-card {
     width: 100%;
     max-width: 600px;
@@ -232,7 +232,7 @@ const reset = async () => {
     }
 }
 
-
+/* 页面头部 */
 .password-header {
     padding: 30px 30px 20px;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -262,7 +262,7 @@ const reset = async () => {
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-
+/* 密码要求提示 */
 .password-notice {
     padding: 10px 30px 0;
 
@@ -287,7 +287,7 @@ const reset = async () => {
     }
 }
 
-
+/* 表单样式 */
 .password-form {
     padding: 20px 30px 30px;
 
@@ -324,7 +324,7 @@ const reset = async () => {
     }
 }
 
-
+/* 密码强度指示器 */
 .password-strength {
     margin-top: 8px;
     display: flex;
@@ -382,7 +382,7 @@ const reset = async () => {
     }
 }
 
-
+/* 按钮组 */
 .form-buttons {
     margin-top: 30px;
     text-align: center;
@@ -437,7 +437,7 @@ const reset = async () => {
     }
 }
 
-
+/* 响应式设计 */
 @media (max-width: 768px) {
     .password-container {
         padding: 10px;
@@ -482,7 +482,7 @@ const reset = async () => {
     }
 }
 
-
+/* 深色模式适配 */
 @media (prefers-color-scheme: dark) {
     .password-card {
         background: #2c3e50;
@@ -499,7 +499,7 @@ const reset = async () => {
     }
 }
 
-
+/* 表单验证错误样式优化 */
 :deep(.el-form-item.is-error) {
     .el-input__wrapper {
         box-shadow: 0 0 0 1px #f56c6c inset, 0 2px 8px rgba(245, 108, 108, 0.2);
@@ -513,7 +513,7 @@ const reset = async () => {
     }
 }
 
-
+/* 加载状态按钮样式 */
 :deep(.el-button.is-loading) {
     pointer-events: none;
 

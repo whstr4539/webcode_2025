@@ -279,7 +279,7 @@ const resizeChart = (): void => {
 </script>
 
 <style lang="scss" scoped>
-
+/* 卡片容器样式 */
 .chart-card {
     background: #ffffff;
     border-radius: 12px;
@@ -289,7 +289,7 @@ const resizeChart = (): void => {
     border: 1px solid rgba(102, 126, 234, 0.1);
     transition: all 0.3s ease;
     height: 380px;
-    
+    /* 固定高度 */
 
     &:hover {
         box-shadow: 0 8px 30px rgba(102, 126, 234, 0.2);
@@ -297,7 +297,7 @@ const resizeChart = (): void => {
     }
 }
 
-
+/* 图表头部样式 - 标题和图标在一行 */
 .chart-header {
     display: flex;
     align-items: center;
@@ -322,7 +322,7 @@ const resizeChart = (): void => {
     }
 }
 
-
+/* 标题样式 */
 .chart-title {
     font-size: 16px;
     font-weight: 600;
@@ -339,7 +339,7 @@ const resizeChart = (): void => {
     flex: 1;
 }
 
-
+/* 图表容器 */
 .pieChart {
     display: flex;
     justify-content: center;
@@ -356,7 +356,7 @@ const resizeChart = (): void => {
     }
 }
 
-
+/* 移除不需要的样式 */
 .image {
     display: none;
 }
@@ -365,7 +365,7 @@ const resizeChart = (): void => {
     display: none;
 }
 
-
+/* 响应式设计 */
 @media (max-width: 768px) {
     .chart-card {
         padding: 16px;
@@ -388,7 +388,7 @@ const resizeChart = (): void => {
     }
 }
 
-
+/* 行间距优化 */
 :deep(.el-row) {
     margin-bottom: 0 !important;
 }
