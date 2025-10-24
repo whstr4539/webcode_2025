@@ -1,6 +1,6 @@
 <template>
     <el-container class="main-container">
-        <el-container v-if="userInfo.username.length > 0">
+                <el-container v-if="userInfo && userInfo.username && userInfo.username.length > 0">
             <el-header height="80" class="header-container">
                 <div class="flex justify-between items-center h-full px-4">
                     <div>
@@ -33,24 +33,24 @@
                     <el-scrollbar class="scrollbar">
                         <el-menu background-color="#2c3039" text-color="#ffffff" active-text-color="#409eff" router
                             :default-openeds="['0']" class="sidebar-menu">
-                            <template v-for="(v, i) in systemConfig.menuList" :key="i">
-                                <template v-if="v.sList.length > 0">
+                            <template v-for="(v, i) in menuList" :key="i">
+                                <template v-if="v && v.sList && v.sList.length > 0">
                                     <el-sub-menu :index="i.toString()">
                                         <template v-slot:title>
                                             <i class="el-icon-location"></i>
                                             <span>{{ v.title }}</span>
                                         </template>
-                                        <el-menu-item-group v-for="(item, j) in v.sList" :key="j">
-                                            <el-menu-item :index="'/' + item.path" @click="routerPath(item.path)">{{
+                                        <el-menu-item-group v-for="(item, j) in (v.sList || [])" :key="j">
+                                            <el-menu-item :index="normalizePath(item && item.path)" @click="routerPath(item && item.path)">{{
                                                 item.title
                                             }}</el-menu-item>
                                         </el-menu-item-group>
                                     </el-sub-menu>
                                 </template>
                                 <template v-else>
-                                    <el-menu-item :index="'/' + v.path" @click="routerPath(v.path)">
+                                    <el-menu-item :index="normalizePath(v && v.path)" @click="routerPath(v && v.path)">
                                         <i class="el-icon-menu"></i>
-                                        <span>{{ v.title }}</span>
+                                        <span>{{ v && v.title }}</span>
                                     </el-menu-item>
                                 </template>
                             </template>
@@ -86,13 +86,24 @@ const timer = ref(null);
 const appStore = useAppStore();
 const router = useRouter();
 
-    // 使用storeToRefs从pinia store获取响应式状态
+// 使用storeToRefs从pinia store获取响应式状态
 const { systemConfig, userInfo } = storeToRefs(appStore);
-    
-   
+
+// 保证 menuList 总是数组，避免因持久化/后端返回结构的问题导致模板调用数组方法时报错
+const menuList = computed(() => {
+    // systemConfig is a ref (from storeToRefs), so access its value
+    const sc: any = systemConfig && (systemConfig as any).value ? (systemConfig as any).value : null;
+    const ml = sc ? sc.menuList : undefined;
+    return Array.isArray(ml) ? ml.filter(Boolean) : [];
+});
+
 // 生命周期钩子
-onMounted(async () => {
-    logout();
+onMounted(() => {
+    // debug: print store-derived data when component mounts
+    // eslint-disable-next-line no-console
+    console.log('Navi mounted -> menuList:', JSON.parse(JSON.stringify(menuList.value)));
+    // eslint-disable-next-line no-console
+    console.log('Navi mounted -> userInfo:', JSON.parse(JSON.stringify(userInfo.value)));
 });
 
 onUnmounted(() => {
@@ -109,12 +120,18 @@ const logout = () => {
 
 
 
+// normalizePath ensures a single leading slash and no double slashes
+const normalizePath = (p: string) => {
+    if (!p) return "/";
+    return p.startsWith("/") ? p : "/" + p;
+};
+
 const routerPath = (path: string) => {
     console.log("routerPath", path);
     if (path == null || path == undefined || path == "") {
         return;
     }
-    router.push({ path: "/" + path });
+    router.push({ path: normalizePath(path) });
 };
 
 const changeUser = async (type: string) => {
@@ -133,11 +150,7 @@ const changeUser = async (type: string) => {
     } else if (type === 'ROLE_STUDENT') {
         loginReq.username = '2022030001';
         loginReq.password = '123456';
-    } else if (type === 'ROLE_TEACHER') {
-        loginReq.username = '1223143';
-        loginReq.password = '123456';
     }
-
     console.log("login", loginReq);
     await appPresenter.enterApp(loginReq);
 };
@@ -149,7 +162,7 @@ const changeUser = async (type: string) => {
     overflow: hidden;
 }
 
-/* Header 样式 */
+
 .header-container {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     border-bottom: 3px solid #e0e6ed;
@@ -184,13 +197,13 @@ const changeUser = async (type: string) => {
     color: #f0f0f0;
 }
 
-/* 主体容器 */
+
 .body-container {
     height: calc(100vh - 80px);
     overflow: hidden;
 }
 
-/* 侧边栏样式 */
+
 .sidebar-container {
     background-color: #2c3039;
     border-right: 3px solid #e0e6ed;
@@ -235,7 +248,7 @@ const changeUser = async (type: string) => {
     border-right: 3px solid #67c23a;
 }
 
-/* 主内容区域 */
+
 .main-content {
     background-color: #f5f7fa;
     border-left: 1px solid #e0e6ed;
@@ -270,7 +283,7 @@ const changeUser = async (type: string) => {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-/* 页面切换动画 */
+
 .fade-enter-active,
 .fade-leave-active {
     transition: opacity 0.3s ease;
@@ -281,7 +294,7 @@ const changeUser = async (type: string) => {
     opacity: 0;
 }
 
-/* 响应式设计 */
+
 @media (max-width: 768px) {
     .sidebar-container {
         width: 200px !important;

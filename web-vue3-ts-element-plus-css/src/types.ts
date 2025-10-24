@@ -12,8 +12,6 @@ export const ID_INFO_SERVICE = Symbol('IInfoService');
 export const ID_SYSTEM_SERVICE = Symbol('ISystemService');
 export const ID_PERSON_SERVICE = Symbol('IPersonService');
 export const ID_TEACHING_SERVICE = Symbol('ITeachingService');
-export const ID_APPROVE_SERVICE = Symbol('IApproveService');
-export const ID_VOLUNTEER_SERVICE = Symbol('IVolunteerService');
 
 export const ID_DICTIONARY_MANAGE_PRESENTER = Symbol('ID_DICTIONARY_MANAGE_PRESENTER');
 export const ID_MENU_MANAGE_PRESENTER = Symbol('ID_MENU_MANAGE_PRESENTER');
@@ -30,5 +28,13 @@ export const ID_COURSE_PRESENTER = Symbol('ID_COURSE_PRESENTER');
 export const ID_SCORE_PRESENTER = Symbol('ID_SCORE_PRESENTER');
 
 export const ID_STUDENT_LEAVE_PRESENTER = Symbol('ID_STUDENT_LEAVE_PRESENTER');
+export const ID_FORUM_SERVICE = Symbol('ID_FORUM_SERVICE');
+export const ID_FORUM_PRESENTER = Symbol('ID_FORUM_PRESENTER');
+
+export const ID_APPROVE_SERVICE = Symbol('IApproveService');
+export const ID_VOLUNTEER_SERVICE = Symbol('IVolunteerService');
 export const ID_SCHOLARSHIP_PRESENTER = Symbol('ID_SCHOLARSHIP_PRESENTER');
 export const ID_VOLUNTEER_PRESENTER = Symbol('ID_VOLUNTEER_PRESENTER');
+
+
+

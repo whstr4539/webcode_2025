@@ -1,6 +1,6 @@
 <template>
     <div class="main-view-container">
-        <!-- 字典编辑对话框 -->
+        
         <el-dialog v-model="editVisible" :close-on-click-modal="false" width="50%" class="custom-dialog"
             destroy-on-close>
             <template #header>
@@ -46,9 +46,9 @@
             </template>
         </el-dialog>
 
-        <!-- 主要内容区域 -->
+        
         <div class="main-content">
-            <!-- 页面头部 -->
+            
             <div class="page-header">
                 <div class="header-content">
                     <div class="header-icon">
@@ -60,7 +60,7 @@
                 </div>
             </div>
 
-            <!-- 操作栏 -->
+            
             <div class="action-bar">
                 <div class="action-buttons">
                     <el-button type="success" @click="addItemFirst()" class="action-btn primary-btn">
@@ -90,7 +90,7 @@
                 </div>
             </div>
 
-            <!-- 树形结构区域 -->
+            
             <div class="tree-container" v-if="data.nodes !== null">
                 <div class="tree-header">
                     <div class="tree-title">
@@ -126,7 +126,7 @@
                 </div>
             </div>
 
-            <!-- 空状态 -->
+            
             <div class="empty-state" v-else>
                 <div class="empty-icon">
                     <el-icon>

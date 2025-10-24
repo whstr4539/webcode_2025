@@ -1,7 +1,7 @@
 <template>
     <div class="main-view-container">
         <div class="main-content">
-            <!-- 操作栏 -->
+            
             <div class="action-bar">
                 <div class="action-left">
                     <el-button class="add-btn" @click="addRow()">
@@ -16,7 +16,7 @@
                 </div>
             </div>
 
-            <!-- 表格容器 -->
+            
             <div class="table-container">
                 <el-table :data="data.dataList" class="base-table-table">
                     empty-text="暂无家庭成员信息">

@@ -16,22 +16,32 @@
     </div>
   </div>
 </template>
+
 <script lang="ts" setup>
 import { container } from '~/inverfiy.config';
 import { ID_APP_PRESENTER, ID_LOGIN_SERVICE } from '~/types';
 import { AppPresenter } from "~/infrastructure/presenters/app-presenter";
-import { reactive } from 'vue'
+import { reactive } from 'vue';
 import { LoginRequest } from './infrastructure/models/login';
-//const loginReq: LoginRequest = reactive({ username: '2022030001', password: '123456', code: '' });
+import { ElMessage } from 'element-plus';
+
 const loginReq: LoginRequest = reactive({ username: 'admin', password: '123456', code: '' });
 
 const appPresenter = container.get<AppPresenter>(ID_APP_PRESENTER);
 const loginSubmit = async () => {
-  await appPresenter.enterApp(loginReq);
+  try {
+    await appPresenter.enterApp(loginReq);
+    console.log('Login success');
+  } catch (error) {
+    console.error('Login failed:', error);
+    ElMessage.error('登录失败，请检查用户名或密码');
+  }
 };
-
 </script>
 
+<style scoped>
+
+</style>
 <style scoped>
 .login-container {
   position: fixed;
@@ -107,7 +117,7 @@ const loginSubmit = async () => {
   box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
 }
 
-/* 添加一些动画效果 */
+
 .login-wrapper {
   animation: slideIn 0.6s ease-out;
 }
