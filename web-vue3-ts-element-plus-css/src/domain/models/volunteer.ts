@@ -1,4 +1,4 @@
-import { OptionItem, Pagination } from "~/infrastructure/models/base";
+import { OptionItem } from "~/infrastructure/models/base";
 
 // 志愿服务项目数据项定义
 export interface VolunteerItem {
@@ -6,17 +6,14 @@ export interface VolunteerItem {
   personId: number;
   studentNum: string;
   studentName: string;
+  className: string;
   activityName: string;
-  activityType: string;
-  activityTypeName: string;
   organization: string;
   location: string;
   startTime: string;
   endTime: string;
   duration: number;
   description: string;
-  status: string;
-  statusName: string;
   createTime: string;
   updateTime: string;
 }
@@ -26,10 +23,9 @@ export interface VolunteerData {
   authHeader: any;
   searchKey: string;
   dataList: VolunteerItem[];
-  pagination: Pagination;
   currentIndex: number;
-  activityTypeList: OptionItem[];
-  statusList: OptionItem[];
+  studentList: OptionItem[];
   startTime: string;
   endTime: string;
+  personId: number;
 }

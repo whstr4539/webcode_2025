@@ -28,23 +28,25 @@ export class RequestServiceImpl implements IRequestService {
     };
   }
   // request-service-impl.ts
-public async generalRequest(url: string, data: any | null): Promise<any> {
-  try {
-    const res = await axios.post(url, data || {}, {
-      headers: {
-        ...this.getAuthHeader(),
-        'Content-Type': 'application/json',
-      },
-    });
-    if (!(res.status >= 200 && res.status < 300)) {
-      throw new Error("Request failed: " + res.status);
+  public async generalRequest(url: string, data: any | null): Promise<any> {
+    try {
+      const res = await axios.post(url, {
+        data: data || {}
+      }, {
+        headers: {
+          ...this.getAuthHeader(),
+          'Content-Type': 'application/json',
+        },
+      });
+      if (!(res.status >= 200 && res.status < 300)) {
+        throw new Error("Request failed: " + res.status);
+      }
+      return res.data;
+    } catch (error) {
+      console.error("Request error:", error);
+      throw error;
     }
-    return res.data;
-  } catch (error) {
-    console.error("Request error:", error);
-    throw error;
   }
-}
   public async get<T = any>(url: string): Promise<T> {
     const res = await axios.get(url, { headers: this.getAuthHeader() });
     if (!(res.status >= 200 && res.status < 300)) {
