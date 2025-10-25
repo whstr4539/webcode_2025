@@ -107,6 +107,7 @@ export class TeachingServiceImpl implements ITeachingService {
     
     // 奖学金保存后台数据请求方法
     public async scholarshipSave(
+        scholarshipId: number,
         scholarshipTypeId: number,
         personId: number,
         amount: number,
@@ -114,6 +115,7 @@ export class TeachingServiceImpl implements ITeachingService {
         scholarshipName?: string
     ): Promise<DataResponse> {
         const res = await this.requestService.generalRequest("/api/scholarship/scholarshipSave", {
+            scholarshipId: scholarshipId,
             scholarshipTypeId: scholarshipTypeId,
             personId: personId,
             amount: amount,
@@ -131,6 +133,60 @@ export class TeachingServiceImpl implements ITeachingService {
     public async scholarshipDelete(scholarshipId: number): Promise<DataResponse> {
         const res = await this.requestService.generalRequest("/api/scholarship/scholarshipDelete", {
             scholarshipId: scholarshipId,
+        });
+        if (!res) {
+            // 当API请求失败时返回默认响应
+            return { code: -1, msg: '操作失败', data: null };
+        }
+        return res as DataResponse;
+    }
+
+    // 竞赛列表获取后台数据请求方法
+    public async getCompetitionList(
+        personId: number | null,
+        competitionTypeId: number | null,
+        academicYear?: string
+    ): Promise<[]> {
+        const res = await this.requestService.generalRequest("/api/competition/getCompetitionList", {
+            personId: personId,
+            competitionTypeId: competitionTypeId,
+            academicYear: academicYear,
+        });
+        if (!res || !res.data) {
+            // 当API请求失败时返回空数组
+            return [];
+        }
+        return res.data as [];
+    }
+
+    // 竞赛保存后台数据请求方法
+    public async competitionSave(
+        competitionId: number,
+        competitionTypeId: number,
+        personId: number,
+        awardLevel: string,
+        academicYear: string,
+        competitionName?: string
+    ): Promise<DataResponse> {
+        const res = await this.requestService.generalRequest("/api/competition/competitionSave", {
+            competitionId: competitionId,
+            competitionTypeId: competitionTypeId,
+            personId: personId,
+            awardLevel: awardLevel,
+            academicYear: academicYear,
+            competitionName: competitionName
+        });
+        if (!res) {
+            // 当API请求失败时返回默认响应
+            return { code: -1, msg: '操作失败', data: null };
+        }
+        return res as DataResponse;
+    }
+
+    // 竞赛删除后台数据请求方法
+    public async competitionDelete(competitionId: number): Promise<DataResponse> {
+        const res = await this.requestService.generalRequest("/api/competition/competitionDelete", {
+            competitionId: competitionId,
         });
         if (!res) {
             // 当API请求失败时返回默认响应

@@ -74,15 +74,17 @@ const routes = [
     name: "StudentLeave",
     component: () => import("~/components/StudentLeave/index.vue"),
   },
-  {
-    path: "/scholarship",
+  { path: "/scholarship",
     name: "Scholarship",
     component: () => import("~/components/Scholarship/index.vue"),
   },
-  {
-    path: "/volunteer",
+  { path: "/volunteer",
     name: "Volunteer",
     component: () => import("~/components/Volunteer/index.vue"),
+  },
+  { path: "/competition",
+    name: "Competition",
+    component: () => import("~/components/Competition/index.vue"),
   },
 ];
 //路由创建

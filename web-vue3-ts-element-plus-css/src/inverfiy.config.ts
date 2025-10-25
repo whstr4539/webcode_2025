@@ -1,6 +1,5 @@
 import { Container } from 'inversify';
-import {
-    ID_LOGIN_SERVICE, ID_STORE_SERVICE, ID_REQUEST_SERVICE, ID_COMM_SERVICE, ID_MESSAGE_SERVICE,
+import { ID_LOGIN_SERVICE, ID_STORE_SERVICE, ID_REQUEST_SERVICE, ID_COMM_SERVICE, ID_MESSAGE_SERVICE,
     ID_APP_PRESENTER,
     ID_BASE_SERVICE,
     ID_MAIN_PAGE_PRESENTER,
@@ -9,7 +8,7 @@ import {
     ID_PASSWORD_PRESENTER, ID_SYSTEM_INTRODUCE_PRESENTER, ID_STUDENT_INTRODUCE_PRESENTER,
     ID_STUDENT_PRESENTER, ID_FAMILY_MEMBER_PRESENTER, ID_TEACHER_PRESENTER,
     ID_COURSE_PRESENTER, ID_SCORE_PRESENTER, ID_STUDENT_LEAVE_PRESENTER, ID_SCHOLARSHIP_PRESENTER,
-    ID_VOLUNTEER_PRESENTER,
+    ID_VOLUNTEER_PRESENTER, ID_COMPETITION_PRESENTER,
 } from './types';
 import { ILoginService } from '~/infrastructure/boundaries/login-service';
 import { LoginServiceImpl } from '~/infrastructure/services/login-service-impl';
@@ -57,6 +56,7 @@ import { ScorePresenter } from '~/domain/presenters/score-presenter';
 import { StudentLeavePresenter } from '~/domain/presenters/student-leave-presenter';
 import { ScholarshipPresenter } from '~/domain/presenters/scholarship-presenter';
 import { VolunteerPresenter } from '~/domain/presenters/volunteer-presenter';
+import { CompetitionPresenter } from '~/domain/presenters/competition-presenter';
 
 
 const container = new Container();
@@ -92,10 +92,8 @@ container.bind<FamilyMemberPresenter>(ID_FAMILY_MEMBER_PRESENTER).to(FamilyMembe
 container.bind<CoursePresenter>(ID_COURSE_PRESENTER).to(CoursePresenter).inSingletonScope();
 container.bind<ScorePresenter>(ID_SCORE_PRESENTER).to(ScorePresenter).inSingletonScope();
 container.bind<ScholarshipPresenter>(ID_SCHOLARSHIP_PRESENTER).to(ScholarshipPresenter).inSingletonScope();
-<<<<<<< HEAD
 container.bind<StudentLeavePresenter>(ID_STUDENT_LEAVE_PRESENTER).to(StudentLeavePresenter).inSingletonScope();
-=======
 container.bind<VolunteerPresenter>(ID_VOLUNTEER_PRESENTER).to(VolunteerPresenter).inSingletonScope();
->>>>>>> db86993f0e7feaa7cc6b3f94191cda76c41e2787
+container.bind<CompetitionPresenter>(ID_COMPETITION_PRESENTER).to(CompetitionPresenter).inSingletonScope();
 
 export { container };

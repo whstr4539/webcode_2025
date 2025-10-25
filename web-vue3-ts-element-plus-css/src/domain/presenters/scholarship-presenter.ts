@@ -93,7 +93,8 @@ export class ScholarshipPresenter{
                                 scholarshipName = scholarshipType.title;
                             }
                         }
-                        const res = await this.service.scholarshipSave(item.scholarshipTypeId, item.personId, amount, academicYear, scholarshipName);
+                        // 传递scholarshipId参数，支持更新操作而非创建新记录
+                        const res = await this.service.scholarshipSave(item.scholarshipId || 0, item.scholarshipTypeId, item.personId, amount, academicYear, scholarshipName);
                         if (res && res.code == 0) {
                             this.messageService.success("添加修改成功");
                             this.getScholarshipList(data);
