@@ -1,0 +1,65 @@
+import { DataResponse } from "~/infrastructure/models/request";
+import { OptionItem } from "~/infrastructure/models/base";
+import { ForumPostItem } from "~/domain/models/forum-post";
+import { IForumService } from "~/domain/boundaries/forum-service";
+import { IRequestService } from "~/infrastructure/boundaries/request-service";
+import { ID_REQUEST_SERVICE } from "~/types";
+import { inject, injectable } from "inversify";
+
+@injectable()
+export class ForumServiceImpl implements IForumService {
+    constructor(
+        @inject(ID_REQUEST_SERVICE) private readonly requestService: IRequestService
+    ) { }
+
+    public async getForumPostList(search: string, category: string): Promise<ForumPostItem[]> {
+        const res = await this.requestService.generalRequest('api/forumPost/getForumPostList', {
+            search: search,
+            category: category
+        });
+        return res.data as ForumPostItem[];
+    }
+
+    public async getForumPostDetail(postId: number): Promise<ForumPostItem> {
+        const res = await this.requestService.generalRequest("/api/forumPost/getForumPostDetail", {
+            postId: postId,
+        });
+        return res.data as ForumPostItem;
+    }
+
+    public async forumPostSave(data: ForumPostItem): Promise<DataResponse> {
+        const res = await this.requestService.generalRequest("/api/forumPost/forumPostSave", data);
+        return res as DataResponse;
+    }
+
+    public async forumPostDelete(postId: number): Promise<DataResponse> {
+        const res = await this.requestService.generalRequest("/api/forumPost/forumPostDelete", {
+            postId: postId,
+        });
+        return res as DataResponse;
+    }
+
+    public async getCategoryOptionList(): Promise<OptionItem[]> {
+        try {
+            const res = await this.requestService.generalRequest("/api/forumPost/getCategoryOptionList", null);
+            
+            // 检查响应是否有效
+            if (!res ) {
+                console.error("获取分类列表失败:", res?.msg || "未知错误");
+                return []; // 返回空数组而不是抛出错误
+            }
+            
+            return res.itemList as OptionItem[] || [];
+        } catch (error) {
+            console.error("获取分类列表异常:", error);
+            return []; // 异常时返回空数组
+        }
+    }
+
+    public async likePost(postId: number): Promise<DataResponse> {
+        const res = await this.requestService.generalRequest("/api/forumPost/likePost", {
+            postId: postId,
+        });
+        return res as DataResponse;
+    }
+}

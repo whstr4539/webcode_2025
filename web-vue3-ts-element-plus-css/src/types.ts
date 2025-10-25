@@ -1,3 +1,5 @@
+import exp from "constants";
+
 export const ID_LOGIN_SERVICE = Symbol('ILoginService');
 export const ID_STORE_SERVICE = Symbol('IStoreService');
 export const ID_REQUEST_SERVICE = Symbol('IRequestService');
@@ -14,6 +16,10 @@ export const ID_PERSON_SERVICE = Symbol('IPersonService');
 export const ID_TEACHING_SERVICE = Symbol('ITeachingService');
 export const ID_APPROVE_SERVICE = Symbol('IApproveService');
 export const ID_VOLUNTEER_SERVICE = Symbol('IVolunteerService');
+<<<<<<< HEAD
+=======
+export const ID_FORUM_SERVICE = Symbol('IForumService');
+>>>>>>> fea5ade0f362662d142274004e7d84a1cba16998
 
 export const ID_DICTIONARY_MANAGE_PRESENTER = Symbol('ID_DICTIONARY_MANAGE_PRESENTER');
 export const ID_MENU_MANAGE_PRESENTER = Symbol('ID_MENU_MANAGE_PRESENTER');
@@ -32,4 +38,8 @@ export const ID_SCORE_PRESENTER = Symbol('ID_SCORE_PRESENTER');
 export const ID_STUDENT_LEAVE_PRESENTER = Symbol('ID_STUDENT_LEAVE_PRESENTER');
 export const ID_SCHOLARSHIP_PRESENTER = Symbol('ID_SCHOLARSHIP_PRESENTER');
 export const ID_VOLUNTEER_PRESENTER = Symbol('ID_VOLUNTEER_PRESENTER');
+<<<<<<< HEAD
 export const ID_COMPETITION_PRESENTER = Symbol('ID_COMPETITION_PRESENTER');
+=======
+export const ID_FORUM_POST_PRESENTER = Symbol('ID_FORUM_POST_PRESENTER');
+>>>>>>> fea5ade0f362662d142274004e7d84a1cba16998

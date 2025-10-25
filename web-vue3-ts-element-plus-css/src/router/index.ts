@@ -63,6 +63,7 @@ const routes = [
     path: "/course",
     name: "Course",
     component: () => import("~/components/Course/index.vue"),
+<<<<<<< HEAD
   },
   {
     path: "/score",
@@ -86,6 +87,39 @@ const routes = [
     name: "Competition",
     component: () => import("~/components/Competition/index.vue"),
   },
+=======
+  },
+  {
+    path: "/score",
+    name: "Score",
+    component: () => import("~/components/Score/index.vue"),
+  },
+  {
+    path: "/studentLeave",
+    name: "StudentLeave",
+    component: () => import("~/components/StudentLeave/index.vue"),
+  },
+  {
+    path: "/scholarship",
+    name: "Scholarship",
+    component: () => import("~/components/Scholarship/index.vue"),
+  },
+  {
+    path: "/volunteer",
+    name: "Volunteer",
+    component: () => import("~/components/Volunteer/index.vue"),
+  },
+  {
+    path:"/PostList",
+    name:"PostList",
+    component: () => import("~/components/PostList/index.vue"),
+  },
+  {
+    path:"/PostDetail/:id",
+    name:"PostDetail",
+    component: () => import("~/components/PostDetail/index.vue"),
+  }
+>>>>>>> fea5ade0f362662d142274004e7d84a1cba16998
 ];
 //路由创建
 const router = createRouter({
