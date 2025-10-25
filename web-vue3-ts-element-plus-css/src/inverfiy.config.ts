@@ -9,7 +9,7 @@ import {
     ID_PASSWORD_PRESENTER, ID_SYSTEM_INTRODUCE_PRESENTER, ID_STUDENT_INTRODUCE_PRESENTER,
     ID_STUDENT_PRESENTER, ID_FAMILY_MEMBER_PRESENTER, ID_TEACHER_PRESENTER,
     ID_COURSE_PRESENTER, ID_SCORE_PRESENTER, ID_STUDENT_LEAVE_PRESENTER, ID_SCHOLARSHIP_PRESENTER,
-    ID_VOLUNTEER_PRESENTER,
+    ID_VOLUNTEER_PRESENTER, ID_FORUM_POST_PRESENTER, ID_FORUM_SERVICE
 } from './types';
 import { ILoginService } from '~/infrastructure/boundaries/login-service';
 import { LoginServiceImpl } from '~/infrastructure/services/login-service-impl';
@@ -57,6 +57,11 @@ import { ScorePresenter } from '~/domain/presenters/score-presenter';
 import { StudentLeavePresenter } from '~/domain/presenters/student-leave-presenter';
 import { ScholarshipPresenter } from '~/domain/presenters/scholarship-presenter';
 import { VolunteerPresenter } from '~/domain/presenters/volunteer-presenter';
+import { ForumPostPresenter } from '~/domain/presenters/forum-post-presenter';
+
+// 添加 ForumService 相关导入
+import { IForumService } from '~/domain/boundaries/forum-service';
+import { ForumServiceImpl } from '~/domain/services/forum-service-impl';
 
 
 const container = new Container();
@@ -96,6 +101,10 @@ container.bind<ScholarshipPresenter>(ID_SCHOLARSHIP_PRESENTER).to(ScholarshipPre
 container.bind<StudentLeavePresenter>(ID_STUDENT_LEAVE_PRESENTER).to(StudentLeavePresenter).inSingletonScope();
 
 container.bind<VolunteerPresenter>(ID_VOLUNTEER_PRESENTER).to(VolunteerPresenter).inSingletonScope();
+container.bind<ForumPostPresenter>(ID_FORUM_POST_PRESENTER).to(ForumPostPresenter).inSingletonScope();
+
+// 添加 ForumService 的绑定
+container.bind<IForumService>(ID_FORUM_SERVICE).to(ForumServiceImpl).inSingletonScope();
 
 
 export { container };

@@ -84,6 +84,16 @@ const routes = [
     name: "Volunteer",
     component: () => import("~/components/Volunteer/index.vue"),
   },
+  {
+    path:"/PostList",
+    name:"PostList",
+    component: () => import("~/components/PostList/index.vue"),
+  },
+  {
+    path:"/PostDetail/:id",
+    name:"PostDetail",
+    component: () => import("~/components/PostDetail/index.vue"),
+  }
 ];
 //路由创建
 const router = createRouter({
