@@ -1,4 +1,5 @@
 import { ForumPostData, ForumPostItem } from "~/domain/models/forum-post";
+import { ForumCommentItem } from "~/domain/models/forum-comment";
 import { ID_FORUM_SERVICE, ID_MESSAGE_SERVICE } from "~/types";
 import { IMessageService } from "~/infrastructure/boundaries/message-service";
 import { IForumService } from "~/domain/boundaries/forum-service";
@@ -138,6 +139,39 @@ export class ForumPostPresenter {
         const res = await this.service.forumPostSave(postData);
         if (res.code == 0) {
             this.messageService.success("保存成功");
+        } else {
+            this.messageService.error(res.msg);
+        }
+        return res;
+    }
+
+    public async getCommentList(postId: number): Promise<ForumCommentItem[]> {
+        return await this.service.getCommentList(postId);
+    }
+
+    public async submitComment(comment: ForumCommentItem): Promise<DataResponse> {
+        if (!comment.content || comment.content.trim() === "") {
+            return { code: -1, msg: "评论内容不能为空", data: null };
+        }
+
+        const res = await this.service.forumCommentSave(comment);
+        if (res.code == 0) {
+            this.messageService.success("评论成功");
+        } else {
+            this.messageService.error(res.msg);
+        }
+        return res;
+    }
+
+    public async deleteComment(commentId: number): Promise<DataResponse> {
+        const result = await this.messageService.confirm("确认删除此评论吗?");
+        if (!result) {
+            return { code: -1, msg: "取消删除", data: null };
+        }
+
+        const res = await this.service.forumCommentDelete(commentId);
+        if (res.code == 0) {
+            this.messageService.success("删除成功");
         } else {
             this.messageService.error(res.msg);
         }

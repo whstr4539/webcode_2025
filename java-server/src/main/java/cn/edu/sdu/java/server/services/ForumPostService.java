@@ -205,6 +205,7 @@ public class ForumPostService{
         
         return CommonMethod.getReturnMessageOK();
     }
+    
     public DataResponse getForumPostDetail(DataRequest dataRequest) {
         Integer postId = dataRequest.getInteger("postId");
         
@@ -253,5 +254,13 @@ public class ForumPostService{
         itemList.add(new OptionItem(5, "5", "活动通知"));
         
         return new OptionItemList(0, itemList);
+    }
+    
+    public void updateCommentCount(Integer postId, int increment) {
+        ForumPost post = forumPostRepository.findById(postId).orElse(null);
+        if (post != null) {
+            post.setCommentCount(Math.max(0, post.getCommentCount() + increment));
+            forumPostRepository.save(post);
+        }
     }
 }

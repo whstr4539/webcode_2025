@@ -7,31 +7,32 @@ export {}
 
 declare module 'vue' {
   export interface GlobalComponents {
-<<<<<<< HEAD
     Competition: typeof import('./components/Competition/index.vue')['default']
-=======
->>>>>>> fea5ade0f362662d142274004e7d84a1cba16998
     Course: typeof import('./components/Course/index.vue')['default']
     DictionaryManage: typeof import('./components/DictionaryManage/index.vue')['default']
     ElAside: typeof import('element-plus/es')['ElAside']
     ElButton: typeof import('element-plus/es')['ElButton']
     ElCol: typeof import('element-plus/es')['ElCol']
     ElContainer: typeof import('element-plus/es')['ElContainer']
+    ElDatePicker: typeof import('element-plus/es')['ElDatePicker']
     ElDialog: typeof import('element-plus/es')['ElDialog']
     ElDropdown: typeof import('element-plus/es')['ElDropdown']
     ElDropdownItem: typeof import('element-plus/es')['ElDropdownItem']
     ElDropdownMenu: typeof import('element-plus/es')['ElDropdownMenu']
+    ElEmpty: typeof import('element-plus/es')['ElEmpty']
     ElForm: typeof import('element-plus/es')['ElForm']
     ElFormItem: typeof import('element-plus/es')['ElFormItem']
     ElHeader: typeof import('element-plus/es')['ElHeader']
     ElIcon: typeof import('element-plus/es')['ElIcon']
     ElImage: typeof import('element-plus/es')['ElImage']
     ElInput: typeof import('element-plus/es')['ElInput']
+    ElInputNumber: typeof import('element-plus/es')['ElInputNumber']
     ElMain: typeof import('element-plus/es')['ElMain']
     ElMenu: typeof import('element-plus/es')['ElMenu']
     ElMenuItem: typeof import('element-plus/es')['ElMenuItem']
     ElMenuItemGroup: typeof import('element-plus/es')['ElMenuItemGroup']
     ElOption: typeof import('element-plus/es')['ElOption']
+    ElPagination: typeof import('element-plus/es')['ElPagination']
     ElRow: typeof import('element-plus/es')['ElRow']
     ElScrollbar: typeof import('element-plus/es')['ElScrollbar']
     ElSelect: typeof import('element-plus/es')['ElSelect']
@@ -39,16 +40,14 @@ declare module 'vue' {
     ElSwitch: typeof import('element-plus/es')['ElSwitch']
     ElTable: typeof import('element-plus/es')['ElTable']
     ElTableColumn: typeof import('element-plus/es')['ElTableColumn']
+    ElTag: typeof import('element-plus/es')['ElTag']
     FamilyMember: typeof import('./components/FamilyMember/index.vue')['default']
     MainPage: typeof import('./components/MainPage/index.vue')['default']
     MenuManage: typeof import('./components/MenuManage/index.vue')['default']
     Navi: typeof import('./components/Navi/index.vue')['default']
     Password: typeof import('./components/Password/index.vue')['default']
-<<<<<<< HEAD
-=======
     PostDetail: typeof import('./components/PostDetail/index.vue')['default']
     PostList: typeof import('./components/PostList/index.vue')['default']
->>>>>>> fea5ade0f362662d142274004e7d84a1cba16998
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     Scholarship: typeof import('./components/Scholarship/index.vue')['default']

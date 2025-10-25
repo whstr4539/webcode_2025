@@ -66,6 +66,64 @@
       </div>
     </div>
 
+    <!-- 评论区域 -->
+    <div class="comments-section" v-if="post.postId">
+      <h3>评论 ({{ post.commentCount }})</h3>
+      
+      <!-- 评论输入框 -->
+      <div class="comment-input-area" v-if="hasCommentPermission">
+        <el-input
+          v-model="commentContent"
+          type="textarea"
+          :rows="3"
+          placeholder="请输入您的评论..."
+          maxlength="500"
+show-word-limit
+        />
+        <div class="comment-actions">
+          <el-button 
+            type="primary" 
+            @click="submitComment"
+            :disabled="!commentContent.trim()"
+            size="small"
+          >
+            发表评论
+          </el-button>
+        </div>
+      </div>
+      
+      <!-- 评论列表 -->
+      <div class="comments-list" v-if="comments.length > 0">
+        <div 
+          v-for="comment in comments" 
+          :key="comment.commentId" 
+          class="comment-item"
+        >
+          <div class="comment-header">
+            <span class="comment-author">{{ comment.authorName }}</span>
+            <span class="comment-time">{{ formatDateTime(comment.createTime) }}</span>
+            <el-button 
+              v-if="canDeleteComment(comment)"
+type="danger" 
+              link 
+              @click="deleteComment(comment.commentId)"
+              size="small"
+            >
+              删除
+            </el-button>
+          </div>
+          <div class="comment-content">
+            {{ comment.content }}
+          </div>
+        </div>
+      </div>
+      
+      <!-- 无评论提示 -->
+      <div class="no-comments" v-else>
+        <el-empty description="暂无评论，快来发表第一条评论吧！" />
+      </div>
+    </div>
+
     <!-- 编辑对话框 -->
     <el-dialog
       v-model="editDialogVisible"
@@ -118,12 +176,13 @@ import { useRoute, useRouter } from 'vue-router'
 import { ArrowLeft, Edit, Delete, Star, ChatDotRound } from '@element-plus/icons-vue'
 import { ForumPostPresenter } from '~/domain/presenters/forum-post-presenter'
 import { ForumPostItem } from '~/domain/models/forum-post'
+import { ForumCommentItem } from '~/domain/models/forum-comment'
 import { useAppStore } from '~/stores/app'
 import { container } from '~/inverfiy.config';
 import { OptionItem } from '~/infrastructure/models/base'; // 添加这个导入
 import type { TagProps } from 'element-plus'
 import { ID_FORUM_POST_PRESENTER } from '~/types'; // 导入标识符
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 const route = useRoute()
 const router = useRouter()
@@ -135,6 +194,8 @@ const categoryList = ref<OptionItem[]>([]) // 明确指定类型
 const editDialogVisible = ref(false)
 const loading = ref(true) // 添加加载状态
 const error = ref('') // 添加错误状态
+const comments = ref<ForumCommentItem[]>([]) // 评论列表
+const commentContent = ref('') // 评论内容
 
 const editForm = reactive({
   postId: 0,
@@ -150,6 +211,19 @@ const hasEditPermission = computed(() => {
   const currentUser = appStore.userInfo?.username
   return role === 'ROLE_ADMIN' || (role === 'ROLE_TEACHER' && post.value.authorNum === currentUser) || (role === 'ROLE_STUDENT' && post.value.authorNum === currentUser)
 })
+
+// 评论权限控制
+const hasCommentPermission = computed(() => {
+  const role = appStore.userInfo?.role
+  return role === 'ROLE_ADMIN' || role === 'ROLE_TEACHER' || role === 'ROLE_STUDENT'
+})
+
+// 检查是否可以删除评论（管理员或评论作者）
+const canDeleteComment = (comment: ForumCommentItem) => {
+  const role = appStore.userInfo?.role
+  const currentUser = appStore.userInfo?.username
+  return role === 'ROLE_ADMIN' || comment.authorNum === currentUser
+}
 
 const getCategoryTagType = (category: string): TagProps['type'] => {
   // 添加对 undefined 或空值的检查
@@ -256,8 +330,80 @@ const handleEditSave = async () => {
 }
 
 const handleComment = () => {
-  // 这里需要实现评论逻辑
-  console.log('评论帖子:', post.value.postId)
+  // 滚动到评论区域
+  const commentsSection = document.querySelector('.comments-section');
+  if (commentsSection) {
+    commentsSection.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+// 提交评论
+const submitComment = async () => {
+  if (!commentContent.value.trim()) {
+    ElMessage.warning('请输入评论内容');
+    return;
+  }
+  
+  try {
+    // 创建完整的评论对象
+    const commentData: ForumCommentItem = {
+      commentId: 0, // 由后端生成
+      postId: post.value.postId,
+      content: commentContent.value.trim(),
+      authorName: appStore.userInfo?.username || '匿名用户',
+      authorNum: appStore.userInfo?.username || '',
+      createTime: new Date().toISOString(),
+      updateTime: new Date().toISOString()
+    };
+    
+    const res = await presenter.submitComment(commentData);
+    
+    if (res.code === 0) {
+      commentContent.value = ''; // 清空评论输入框
+      // 重新加载评论列表
+      await loadComments();
+      // 更新帖子评论数
+      post.value.commentCount += 1;
+    } else {
+      ElMessage.error(res.msg || '评论发表失败');
+    }
+  } catch (error) {
+    console.error('发表评论失败:', error);
+    ElMessage.error('评论发表失败，请稍后重试');
+  }
+}
+
+// 删除评论
+const deleteComment = async (commentId: number) => {
+  try {
+    const res = await presenter.deleteComment(commentId);
+    
+    if (res.code === 0) {
+      // 重新加载评论列表
+      await loadComments();
+      // 更新帖子评论数
+      //post.value.commentCount = comments.value.length - 1;
+      post.value.commentCount -= 1;
+    } else {
+      ElMessage.error(res.msg || '评论删除失败');
+    }
+  } catch (error) {
+    if (error !== 'cancel') {
+      console.error('删除评论失败:', error);
+      ElMessage.error('评论删除失败，请稍后重试');
+    }
+  }
+}
+
+// 加载评论列表
+const loadComments = async () => {
+  try {
+    const commentsData = await presenter.getCommentList(post.value.postId);
+    comments.value = Array.isArray(commentsData) ? commentsData : [];
+  } catch (error) {
+    console.error('加载评论失败:', error);
+    ElMessage.error('加载评论失败，请稍后重试');
+  }
 }
 
 const handleEditClose = (done: () => void) => {
@@ -314,6 +460,9 @@ onMounted(async () => {
           content: post.value.content ? '有内容' : '无内容'
         })
       }
+      
+      // 加载评论列表
+      await loadComments();
     } else {
       error.value = '帖子ID无效'
       ElMessage.error('帖子ID无效')
@@ -409,5 +558,68 @@ onMounted(async () => {
 .actions {
   display: flex;
   gap: 10px;
+}
+
+/* 评论区域样式 */
+.comments-section {
+  background: #fff;
+  border-radius: 8px;
+  padding: 30px;
+  margin-top: 30px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+}
+
+.comments-section h3 {
+  margin-bottom: 20px;
+  color: #303133;
+  font-size: 20px;
+}
+
+.comment-input-area {
+  margin-bottom: 30px;
+}
+
+.comment-actions {
+  margin-top: 10px;
+  text-align: right;
+}
+
+.comment-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.comment-item:last-child {
+  border-bottom: none;
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.comment-author {
+  font-weight: bold;
+  color: #409eff;
+  margin-right: 15px;
+}
+
+.comment-time {
+  color: #909399;
+  flex: 1;
+}
+
+.comment-content {
+  color: #606266;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.no-comments {
+  text-align: center;
+  padding: 30px 0;
+  color: #909399;
 }
 </style>
