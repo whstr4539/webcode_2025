@@ -17,7 +17,7 @@
         <el-form ref="form" :model="itemData" :rules="formRules" class="base-table-edit-form" label-width="100px">
           <el-form-item label="学生" prop="personId">
             <el-select v-model="itemData.personId" placeholder="请选择学生" class="form-select" :disabled="itemData.volunteerId !== null">
-              <el-option v-for="item in data.studentList" :key="item.id" :value="item.id" :label="item.title" />
+              <el-option v-for="item in data.studentList" :key="item.id" :value="item.id" :label="formatStudentLabel(item)" />
             </el-select>
           </el-form-item>
           
@@ -275,6 +275,25 @@ const itemSubmit = async () => {
 
 const deleteItem = async (index: number) => {
   await presenter.deleteItem(data.value, index);
+};
+
+// 格式化学生标签显示，确保学号和姓名分离
+const formatStudentLabel = (student: any) => {
+  if (!student || student.id === 0) {
+    return student?.title || '请选择';
+  }
+  
+  // 解析学生信息格式，确保正确显示姓名
+  const title = student.title || '';
+  const parts = title.split('-');
+  
+  if (parts.length >= 2) {
+    // 格式：学号-姓名 或 学号-姓名-班级
+    return parts[1]?.trim() || parts[0]?.trim() || title;
+  } else {
+    // 其他格式，直接显示标题
+    return title;
+  }
 };
 
 </script>
