@@ -62,6 +62,7 @@ declare module 'vue' {
     StudentIntroduce: typeof import('./components/StudentIntroduce/index.vue')['default']
     StudentLeave: typeof import('./components/StudentLeave/index.vue')['default']
     SystemIntroduce: typeof import('./components/SystemIntroduce/index.vue')['default']
+    StudentLeave: typeof import('./components/StudentLeave/index.vue')['default']
     Teacher: typeof import('./components/Teacher/index.vue')['default']
     TeacherIntroduce: typeof import('./components/TeacherIntroduce/index.vue')['default']
     Volunteer: typeof import('./components/Volunteer/index.vue')['default']
