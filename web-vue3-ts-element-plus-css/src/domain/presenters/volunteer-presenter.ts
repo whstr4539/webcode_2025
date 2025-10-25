@@ -44,28 +44,7 @@ export class VolunteerPresenter {
         1, // currentPage
         1000 // pageSize - 设置为较大的值以获取所有数据
       );
-
-      // 处理返回的数据，确保学号和姓名正确分离
-      if (pageData.dataList && Array.isArray(pageData.dataList)) {
-        data.dataList = pageData.dataList.map((item: any) => {
-          // 如果后端返回的数据中studentName字段包含学号，需要分离处理
-          if (item.studentName && item.studentName.includes('-')) {
-            const parts = item.studentName.split('-');
-            if (parts.length >= 2) {
-              // 格式：学号-姓名 或 学号-姓名-班级
-              return {
-                ...item,
-                studentNum: parts[0]?.trim() || item.studentNum || '',
-                studentName: parts[1]?.trim() || item.studentName || '',
-                className: parts[2]?.trim() || item.className || ''
-              };
-            }
-          }
-          return item;
-        });
-      } else {
-        data.dataList = [];
-      }
+      data.dataList = pageData.dataList;
     } catch (error) {
       console.error("获取志愿服务数据失败:", error);
       this.messageService.error("获取志愿服务数据失败");
@@ -110,7 +89,7 @@ export class VolunteerPresenter {
     return item;
   }
 
-  // 根据学生ID获取学生详细信息 - 修复姓名和学号显示问题
+  // 根据学生ID获取学生详细信息 - 与奖学金管理保持一致
   public async getStudentInfo(personId: number): Promise<{ studentNum: string; studentName: string; className: string }> {
     try {
       // 从学生列表中查找对应的学生信息
@@ -118,7 +97,7 @@ export class VolunteerPresenter {
       const student = studentList.find(s => s.id === personId);
 
       if (student && student.id !== 0) {
-        // 正确解析学生信息，确保学号和姓名分离
+        // 直接使用后端返回的学生信息
         // 假设学生信息格式为：学号-姓名-班级 或类似格式
         const studentInfo = student.title || '';
         const parts = studentInfo.split('-');
@@ -126,24 +105,22 @@ export class VolunteerPresenter {
         if (parts.length >= 3) {
           // 格式：学号-姓名-班级
           return {
-            studentNum: parts[0]?.trim() || '',
-            studentName: parts[1]?.trim() || '',
-            className: parts[2]?.trim() || ''
+            studentNum: parts[0] || '',
+            studentName: parts[1] || '',
+            className: parts[2] || ''
           };
         } else if (parts.length === 2) {
           // 格式：学号-姓名
           return {
-            studentNum: parts[0]?.trim() || '',
-            studentName: parts[1]?.trim() || '',
+            studentNum: parts[0] || '',
+            studentName: parts[1] || '',
             className: ''
           };
         } else {
-          // 如果无法解析，尝试从value字段获取学号，从title字段获取姓名
-          // 避免显示包含学号的完整字符串
-          const titleWithoutNumber = student.title?.replace(student.value || '', '')?.replace(/^-/, '')?.trim() || '';
+          // 其他格式，直接使用value和title
           return {
             studentNum: student.value || '',
-            studentName: titleWithoutNumber || student.title || '',
+            studentName: student.title || '',
             className: ''
           };
         }
