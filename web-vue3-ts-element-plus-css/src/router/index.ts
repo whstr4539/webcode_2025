@@ -60,6 +60,16 @@ const routes = [
     component: () => import("~/components/Teacher/index.vue"),
   },
   {
+    path: "/course",
+    name: "Course",
+    component: () => import("~/components/Course/index.vue"),
+  },
+  {
+    path: "/score",
+    name: "Score",
+    component: () => import("~/components/Score/index.vue"),
+  },
+  {
     path: "/studentLeave",
     name: "StudentLeave",
     component: () => import("~/components/StudentLeave/index.vue"),
@@ -73,31 +83,6 @@ const routes = [
     path: "/volunteer",
     name: "Volunteer",
     component: () => import("~/components/Volunteer/index.vue"),
-  },
-  {
-    path: "/course",
-    name: "Course",
-    component: () => import("~/components/Course/index.vue"),
-  },
-  {
-    path: "/score",
-    name: "Score",
-    component: () => import("~/components/Score/index.vue"),
-  },
-  {
-    path: "/forum",
-    name: "Forum",
-    component: () => import("~/components/Forum/PostList.vue"),
-  },
-  {
-    path: "/forum/new",
-    name: "ForumNew",
-    component: () => import("~/components/Forum/PostDetail.vue"),
-  },
-  {
-    path: "/forum/:id",
-    name: "ForumDetail",
-    component: () => import("~/components/Forum/PostDetail.vue"),
   },
 ];
 //路由创建

@@ -1,6 +1,6 @@
 <template>
     <div class="main-view-container">
-        
+        <!-- 页面标题部分 -->
         <div class="intro-header">
             <div class="header-content">
                 <div class="header-icon">
@@ -13,9 +13,9 @@
             </div>
         </div>
 
-        
+        <!-- 主要内容区域 -->
         <div class="content-wrapper">
-            
+            <!-- 媒体展示区域 - 置顶显示 -->
             <div class="media-section">
                 <h3 class="media-title">
                     <el-icon class="title-icon">
@@ -52,7 +52,7 @@
                 </el-row>
             </div>
 
-            
+            <!-- 欢迎卡片 -->
             <el-card class="feature-card welcome-card" shadow="hover">
                 <template #header>
                     <div class="card-header">
@@ -121,7 +121,7 @@
                 </div>
             </el-card>
 
-            
+            <!-- 实验要求卡片 -->
             <el-card class="feature-card requirements-card" shadow="hover">
                 <template #header>
                     <div class="card-header">
@@ -231,7 +231,7 @@ const imageUrl = [
 </script>
 
 <style lang="scss" scoped>
-
+/* 页面头部样式 */
 .intro-header {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     padding: 40px 0;
@@ -294,14 +294,14 @@ const imageUrl = [
     font-weight: 300;
 }
 
-
+/* 内容包装器 */
 .content-wrapper {
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px 20px 40px;
 }
 
-
+/* 功能卡片样式 */
 .feature-card {
     margin-bottom: 30px;
     border-radius: 16px;
@@ -334,7 +334,7 @@ const imageUrl = [
     background: linear-gradient(135deg, #ffffff 0%, #fff8f0 100%);
 }
 
-
+/* 卡片头部样式 */
 .card-header {
     display: flex;
     align-items: center;
@@ -367,7 +367,7 @@ const imageUrl = [
     margin: 0;
 }
 
-
+/* 卡片内容样式 */
 .card-content {
     line-height: 1.8;
     color: #5a6c7d;
@@ -401,7 +401,7 @@ const imageUrl = [
     font-weight: 400;
 }
 
-
+/* 功能特性部分 */
 .features-section {
     margin-top: 20px;
 }
@@ -471,7 +471,7 @@ const imageUrl = [
     }
 }
 
-
+/* 需求部分样式 */
 .requirement-section {
     height: 100%;
 }
@@ -527,7 +527,7 @@ const imageUrl = [
     }
 }
 
-
+/* 媒体展示区域 */
 .media-section {
     margin-top: 0;
     margin-bottom: 30px;
@@ -569,7 +569,7 @@ const imageUrl = [
     text-align: center;
 }
 
-
+/* 轮播图包装器 */
 .carousel-wrapper {
     width: 100%;
     height: 350px;
@@ -578,7 +578,7 @@ const imageUrl = [
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
-
+/* 轮播图样式 */
 .demo-carousel {
     border-radius: 12px;
     overflow: hidden;
@@ -635,7 +635,7 @@ const imageUrl = [
     border-radius: 12px;
 }
 
-
+/* 视频样式 */
 .video-wrapper {
     border-radius: 12px;
     overflow: hidden;
@@ -655,7 +655,7 @@ const imageUrl = [
     background: #000;
 }
 
-
+/* 响应式设计 */
 @media (max-width: 768px) {
     .header-title {
         font-size: 32px;
@@ -715,7 +715,7 @@ const imageUrl = [
     }
 }
 
-
+/* 深色模式适配 */
 @media (prefers-color-scheme: dark) {
     .system-intro-container {
         background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);

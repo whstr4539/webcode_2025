@@ -57,11 +57,6 @@ import { ScorePresenter } from '~/domain/presenters/score-presenter';
 import { StudentLeavePresenter } from '~/domain/presenters/student-leave-presenter';
 import { ScholarshipPresenter } from '~/domain/presenters/scholarship-presenter';
 import { VolunteerPresenter } from '~/domain/presenters/volunteer-presenter';
-import { ID_FORUM_SERVICE } from './types';
-import { IForumService } from '~/infrastructure/boundaries/forum-service';
-import { ForumServiceImpl } from '~/infrastructure/services/forum-service-impl';
-import { ID_FORUM_PRESENTER } from './types';
-import { ForumPresenter } from '~/domain/presenters/forum-presenter';
 
 
 const container = new Container();
@@ -71,18 +66,17 @@ container.bind<IRequestService>(ID_REQUEST_SERVICE).to(RequestServiceImpl).inSin
 container.bind<ICommService>(ID_COMM_SERVICE).to(CommServiceImpl).inSingletonScope();
 container.bind<IMessageService>(ID_MESSAGE_SERVICE).to(MessageServiceImpl).inSingletonScope();
 container.bind<AppPresenter>(ID_APP_PRESENTER).to(AppPresenter).inSingletonScope();
-container.bind<IApproveService>(ID_APPROVE_SERVICE).to(ApproveServiceImpl).inSingletonScope();
-container.bind<IVolunteerService>(ID_VOLUNTEER_SERVICE).to(VolunteerServiceImpl).inSingletonScope();
 
 container.bind<IBaseService>(ID_BASE_SERVICE).to(BaseServiceImpl).inSingletonScope();
 
 container.bind<MainPagePresenter>(ID_MAIN_PAGE_PRESENTER).to(MainPagePresenter).inSingletonScope();
-container.bind<ScholarshipPresenter>(ID_SCHOLARSHIP_PRESENTER).to(ScholarshipPresenter).inSingletonScope();
 
 container.bind<IInfoService>(ID_INFO_SERVICE).to(InfoServiceImpl).inSingletonScope();
 container.bind<ISystemService>(ID_SYSTEM_SERVICE).to(SystemServiceImpl).inSingletonScope();
 container.bind<IPersonService>(ID_PERSON_SERVICE).to(PersonServiceImpl).inSingletonScope();
 container.bind<ITeachingService>(ID_TEACHING_SERVICE).to(TeachingServiceImpl).inSingletonScope();
+container.bind<IApproveService>(ID_APPROVE_SERVICE).to(ApproveServiceImpl).inSingletonScope();
+container.bind<IVolunteerService>(ID_VOLUNTEER_SERVICE).to(VolunteerServiceImpl).inSingletonScope();
 
 container.bind<DictionaryManagePresenter>(ID_DICTIONARY_MANAGE_PRESENTER).to(DictionaryManagePresenter).inSingletonScope();
 container.bind<MenuManagePresenter>(ID_MENU_MANAGE_PRESENTER).to(MenuManagePresenter).inSingletonScope();
@@ -97,10 +91,11 @@ container.bind<FamilyMemberPresenter>(ID_FAMILY_MEMBER_PRESENTER).to(FamilyMembe
 
 container.bind<CoursePresenter>(ID_COURSE_PRESENTER).to(CoursePresenter).inSingletonScope();
 container.bind<ScorePresenter>(ID_SCORE_PRESENTER).to(ScorePresenter).inSingletonScope();
-container.bind<IForumService>(ID_FORUM_SERVICE).to(ForumServiceImpl).inSingletonScope();
-container.bind<ForumPresenter>(ID_FORUM_PRESENTER).to(ForumPresenter).inSingletonScope();
+container.bind<ScholarshipPresenter>(ID_SCHOLARSHIP_PRESENTER).to(ScholarshipPresenter).inSingletonScope();
+
 container.bind<StudentLeavePresenter>(ID_STUDENT_LEAVE_PRESENTER).to(StudentLeavePresenter).inSingletonScope();
 
 container.bind<VolunteerPresenter>(ID_VOLUNTEER_PRESENTER).to(VolunteerPresenter).inSingletonScope();
+
 
 export { container };
