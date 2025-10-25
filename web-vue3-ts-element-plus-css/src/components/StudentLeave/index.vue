@@ -255,6 +255,7 @@ import {
     Document, Edit, Delete, Plus, Search,
     Check, Close
 } from '@element-plus/icons-vue'
+import { da } from "element-plus/es/locale";
 const presenter = container.get<StudentLeavePresenter>(ID_STUDENT_LEAVE_PRESENTER);
 let data = ref<StudentLeaveData>({} as StudentLeaveData);
 let itemData = ref<StudentLeaveItem>({} as StudentLeaveItem);
@@ -350,12 +351,12 @@ const itemSubmit = async () => {
     editVisible.value = false;
 };
 const itemSubmit2 = async () => {
-    await presenter.itemSubmit2(itemData.value, data.value,1);
+    await presenter.itemSubmit2(itemData.value, data.value,itemData.value.state);
     processVisible.value = false;
 };
 const itemSave = async () => {
     await presenter.itemSubmit(itemData.value, data.value,0);
-    editVisible.value = true;
+    editVisible.value = false;
 };
 const deleteItem = async (index: number) => {
     await presenter.deleteItem(data.value, index);
@@ -363,11 +364,15 @@ const deleteItem = async (index: number) => {
 
 // 添加okItem方法
 const okItem = async (index: number) => {
+    itemData.value={...data.value.dataList[index]};
+    itemData.value.state = 2;
     await presenter.okItem(data.value, index,2);
     processVisible.value = true;
 };
 // 添加noItem方法
 const noItem = async (index: number) => {
+    itemData.value={...data.value.dataList[index]};
+    itemData.value.state = 3;
     await presenter.noItem(data.value, index,3);
     processVisible.value = true;
 };

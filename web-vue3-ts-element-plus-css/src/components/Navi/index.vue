@@ -33,7 +33,7 @@
                     <el-scrollbar class="scrollbar">
                         <el-menu background-color="#2c3039" text-color="#ffffff" active-text-color="#409eff" router
                             :default-openeds="['0']" class="sidebar-menu">
-                            <template v-for="(v, i) in tempMenuList" :key="i">
+                            <template v-for="(v, i) in systemConfig.menuList" :key="i">
                                 <template v-if="v.sList.length > 0">
                                     <el-sub-menu :index="i.toString()">
                                         <template v-slot:title>
@@ -87,69 +87,9 @@ const appStore = useAppStore();
 const router = useRouter();
 
     // 使用storeToRefs从pinia store获取响应式状态
-    const { systemConfig, userInfo } = storeToRefs(appStore);
+const { systemConfig, userInfo } = storeToRefs(appStore);
     
-    // 临时添加志愿服务菜单项到教务管理下
-    const tempMenuList = computed(() => {
-      const menuList = [...systemConfig.value.menuList];
-      
-      // 检查是否已经存在志愿服务菜单项
-      const hasVolunteer = menuList.some(menu => menu.name === 'Volunteer' || menu.path === 'volunteer');
-      
-      if (!hasVolunteer) {
-        console.log('查找教务管理菜单并添加志愿服务菜单项');
-        
-        // 查找教务管理菜单（通常包含"教务"或"教学"关键词）
-        const teachingMenuIndex = menuList.findIndex(menu => 
-          menu.title?.includes('教务') || 
-          menu.title?.includes('教学') || 
-          menu.name?.toLowerCase().includes('teaching')
-        );
-        
-        if (teachingMenuIndex !== -1) {
-          console.log('找到教务管理菜单:', menuList[teachingMenuIndex].title);
-          
-          // 确保教务管理菜单有sList数组
-          if (!menuList[teachingMenuIndex].sList) {
-            menuList[teachingMenuIndex].sList = [];
-          }
-          
-          // 检查教务管理菜单下是否已有志愿服务
-          const hasVolunteerInTeaching = menuList[teachingMenuIndex].sList.some(
-            item => item.name === 'Volunteer' || item.path === 'volunteer'
-          );
-          
-          if (!hasVolunteerInTeaching) {
-            // 添加志愿服务菜单项到教务管理菜单下
-            menuList[teachingMenuIndex].sList.push({
-              id: 100,
-              name: 'Volunteer',
-              path: 'volunteer',
-              title: '志愿服务',
-              sList: []
-            });
-            console.log('志愿服务菜单项已添加到教务管理菜单下');
-          } else {
-            console.log('志愿服务菜单项已在教务管理菜单下');
-          }
-        } else {
-          console.log('未找到教务管理菜单，将志愿服务添加为顶级菜单');
-          // 如果找不到教务管理菜单，添加为顶级菜单
-          menuList.push({
-            id: 100,
-            name: 'Volunteer',
-            path: 'volunteer',
-            title: '志愿服务',
-            sList: []
-          });
-        }
-      } else {
-        console.log('志愿服务菜单项已存在');
-      }
-      
-      return menuList;
-    });
-
+   
 // 生命周期钩子
 onMounted(async () => {
     logout();

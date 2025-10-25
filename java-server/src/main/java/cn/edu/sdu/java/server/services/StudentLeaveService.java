@@ -138,7 +138,7 @@ public class StudentLeaveService {
         if("ROLE_ADMIN".equals(roleName)) {
             sl.setAdminComment(adminComment);
             sl.setAdminTime(new Date());
-            sl.setState(state+2);
+            if(state<4)sl.setState(state+2);
         } else if("ROLE_TEACHER".equals(roleName)) {
             sl.setTeacherComment(teacherComment);
             sl.setTeacherTime(new Date());

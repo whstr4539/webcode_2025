@@ -45,6 +45,9 @@ export class StudentLeavePresenter {
         if(item.state>0&&state==0){
             return this.messageService.error("已提交申请，不能再修改");
         }
+        if(item.state>1&&state==1){
+            return this.messageService.error("已审核，不能重复申请");
+        }
         item.state=state;
         const res = await this.service.LeaveSave(item);
         if (res.code == 0) {
@@ -68,15 +71,17 @@ export class StudentLeavePresenter {
         }
     };
     async okItem(data: StudentLeaveData, index: number,state:number) {
-        const item = data.dataList[index];
+        const item = {...data.dataList[index]};
+        item.state=state;
         await this.itemSubmit2(item, data,state);
     }
     async noItem(data: StudentLeaveData, index: number,state:number) {
-        const item = data.dataList[index];
+        const item = {...data.dataList[index]};
+        item.state=state;
         await this.itemSubmit2(item, data,state);
     }
     async itemSubmit2(item: StudentLeaveItem, data: StudentLeaveData,state:number) {
-        item.state=state;
+        if(state!=1) item.state=state;
         const res = await this.service.LeaveCheck(item);
         if (res.code == 0) {
             this.messageService.success("添加修改成功");
