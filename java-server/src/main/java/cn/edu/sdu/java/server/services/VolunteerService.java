@@ -11,7 +11,7 @@ public interface VolunteerService {
     /**
      * 分页查询志愿服务记录
      */
-    Page<Volunteer> getVolunteerPageData(String searchKey, Integer currentPage, Integer pageSize);
+    Page<Volunteer> getVolunteerPageData(String searchKey, Integer currentPage, Integer pageSize,Integer personId);
 
     /**
      * 根据ID获取志愿服务记录

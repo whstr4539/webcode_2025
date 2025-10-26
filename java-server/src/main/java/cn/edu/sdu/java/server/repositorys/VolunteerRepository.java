@@ -1,5 +1,6 @@
 package cn.edu.sdu.java.server.repositorys;
 
+import cn.edu.sdu.java.server.models.Scholarship;
 import cn.edu.sdu.java.server.models.Volunteer;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -26,4 +27,7 @@ public interface VolunteerRepository extends JpaRepository<Volunteer, Integer> {
                         "v.studentName LIKE %:searchKey% OR " +
                         "v.activityName LIKE %:searchKey%)")
         List<Volunteer> findAllBySearchKey(@Param("searchKey") String searchKey);
+
+        @Query(value="from Volunteer v where (?1='' or ?1=null or v.studentName like %?1% or v.activityName like %?1%) and (?2=0 or v.personId=?2)" )
+        Page<Volunteer> findBySearchKeyandId(String searchKey,Integer personId,Pageable pageable);
 }

@@ -21,9 +21,9 @@ public class VolunteerServiceImpl implements VolunteerService {
     private VolunteerRepository volunteerRepository;
 
     @Override
-    public Page<Volunteer> getVolunteerPageData(String searchKey, Integer currentPage, Integer pageSize) {
+    public Page<Volunteer> getVolunteerPageData(String searchKey, Integer currentPage, Integer pageSize,Integer personId) {
         Pageable pageable = PageRequest.of(currentPage - 1, pageSize);
-        return volunteerRepository.findBySearchKey(searchKey, pageable);
+        return volunteerRepository.findBySearchKeyandId(searchKey,personId,pageable);
     }
 
     @Override

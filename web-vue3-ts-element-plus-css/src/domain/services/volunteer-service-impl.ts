@@ -14,11 +14,17 @@ export class VolunteerServiceImpl implements IVolunteerService {
     // 获取志愿服务分页数据
     public async getVolunteerPageData(
         searchKey: string,
+        personId: number,
+        activityType: string,
+        status: string,
         currentPage: number,
         pageSize: number
     ): Promise<any> {
         const res = await this.requestService.generalRequest("/api/volunteer/getVolunteerPageData", {
             searchKey: searchKey,
+            personId: personId,
+            activityType: activityType,
+            status: status,
             currentPage: currentPage,
             pageSize: pageSize
         });

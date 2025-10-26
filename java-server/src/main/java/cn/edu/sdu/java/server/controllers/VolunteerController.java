@@ -30,15 +30,16 @@ public class VolunteerController {
             String searchKey = dataRequest.getString("searchKey");
             Integer currentPage = dataRequest.getInteger("currentPage");
             Integer pageSize = dataRequest.getInteger("pageSize");
+            Integer personId= dataRequest.getInteger("personId");
 
             if (currentPage == null || currentPage < 1) {
                 currentPage = 1;
             }
             if (pageSize == null || pageSize < 1) {
-                pageSize = 10;
+                pageSize = 20;
             }
 
-            Page<Volunteer> page = volunteerService.getVolunteerPageData(searchKey, currentPage, pageSize);
+            Page<Volunteer> page = volunteerService.getVolunteerPageData(searchKey, currentPage, pageSize,personId);
 
             Map<String, Object> data = new HashMap<>();
             data.put("dataTotal", (int) page.getTotalElements());
