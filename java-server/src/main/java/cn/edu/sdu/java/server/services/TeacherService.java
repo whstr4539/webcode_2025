@@ -111,12 +111,12 @@ public class TeacherService {
         Teacher t= null;
         Optional<Teacher> op;
         if (personId != null) {
-            op = teacherRepository.findById(personId); //根据学生主键从数据库查询学生的信息
+            op = teacherRepository.findById(personId); //根据主键从数据库查询学生的信息
             if (op.isPresent()) {
                 t = op.get();
             }
         }
-        return CommonMethod.getReturnData(getMapFromTeacher(t)); //这里回传包含学生信息的Map对象
+        return CommonMethod.getReturnData(getMapFromTeacher(t)); //这里回传包含教师信息的Map对象
     }
 
     public DataResponse teacherEditSave(DataRequest dataRequest) {
@@ -151,7 +151,7 @@ public class TeacherService {
             u.setPersonId(personId);
             u.setUserName(num);
             u.setPassword(password);
-            u.setUserType(userTypeRepository.findByName(EUserType.ROLE_STUDENT.name()));
+            u.setUserType(userTypeRepository.findByName(EUserType.ROLE_TEACHER.name()));
             u.setCreateTime(DateTimeTool.parseDateTime(new Date()));
             u.setCreatorId(CommonMethod.getPersonId());
             userRepository.saveAndFlush(u); //插入新的User记录

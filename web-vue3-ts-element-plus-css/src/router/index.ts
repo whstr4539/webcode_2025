@@ -3,10 +3,26 @@ import { createRouter, createWebHashHistory, createWebHistory } from "vue-router
 
 //路由表
 const routes = [
-  //当路由为空时，重定向到登录页面
+  //当路由为空时，根据登录状态决定重定向
   {
     path: "/",
-    redirect: "/Login",
+    redirect: () => {
+      // 检查localStorage中是否有登录状态
+      const storedUserInfo = localStorage.getItem('app');
+      if (storedUserInfo) {
+        try {
+          const parsed = JSON.parse(storedUserInfo);
+          // 如果用户已登录，重定向到主页面
+          if (parsed.userInfo && parsed.userInfo.loggedIn) {
+            return "/mainPage";
+          }
+        } catch (error) {
+          console.error('解析localStorage数据失败:', error);
+        }
+      }
+      // 如果没有登录状态，重定向到登录页
+      return "/Login";
+    },
   },
   {
     path: "/Login",

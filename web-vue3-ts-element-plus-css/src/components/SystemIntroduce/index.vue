@@ -9,7 +9,7 @@
                     </el-icon>
                 </div>
                 <h1 class="header-title">系统简介</h1>
-                <p class="header-subtitle">基于现代前端技术栈的教学管理系统</p>
+                <p class="header-subtitle">基于现代前端技术栈的校园信息系统</p>
             </div>
         </div>
 
@@ -59,7 +59,7 @@
                         <el-icon class="header-icon-small success">
                             <Star />
                         </el-icon>
-                        <span class="card-title">欢迎使用基于 Vue3 + TypeScript + Element Plus 的示例框架</span>
+                        <span class="card-title">欢迎使用06号团队开发的校园信息系统</span>
                     </div>
                 </template>
                 <div class="card-content">
@@ -69,8 +69,8 @@
                         <el-tag type="warning" size="large" effect="light" class="tech-tag">Element Plus</el-tag>
                     </div>
                     <p class="description">
-                        本框架基于现代前端技术栈构建，为开发者提供高效、灵活的开发环境，
-                        集成了完整的教学管理功能模块，支持学生、教师、课程等多维度管理。
+                        基于现代前端技术栈构建，集成了完整的教学管理功能及论坛模块，
+                        支持人员、教务、审批、论坛等多维度管理。
                     </p>
 
                     <div class="features-section">

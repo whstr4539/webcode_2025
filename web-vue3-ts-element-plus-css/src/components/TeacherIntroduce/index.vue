@@ -16,7 +16,7 @@
                     <el-form ref="form" :model="data.info" label-width="100px" class="base-table-form">
                         <el-row :gutter="20">
                             <el-col :span="8">
-                                <el-form-item label="学号">
+                                <el-form-item label="工号">
                                     <el-input v-model="data.info.num" readonly class="readonly-input" />
                                 </el-form-item>
                             </el-col>
@@ -33,13 +33,13 @@
                         </el-row>
                         <el-row :gutter="20">
                             <el-col :span="8">
-                                <el-form-item label="专业">
-                                    <el-input v-model="data.info.major" readonly class="readonly-input" />
+                                <el-form-item label="职称">
+                                    <el-input v-model="data.info.title" readonly class="readonly-input" />
                                 </el-form-item>
                             </el-col>
                             <el-col :span="8">
-                                <el-form-item label="班级">
-                                    <el-input v-model="data.info.name" readonly class="readonly-input" />
+                                <el-form-item label="学历">
+                                    <el-input v-model="data.info.degree" readonly class="readonly-input" />
                                 </el-form-item>
                             </el-col>
                             <el-col :span="8">
@@ -94,46 +94,6 @@
             </div>
         </div>
 
-        <!-- 成绩记录卡片 -->
-        <div class="score-card">
-            <div class="card-header">
-                <div class="header-icon">
-                    <el-icon>
-                        <Document />
-                    </el-icon>
-                </div>
-                <h3 class="card-title">成绩记录</h3>
-            </div>
-
-            <div class="table-container">
-                <el-table :data="data.scoreList" class="score-table" stripe>
-                    <el-table-column label="序号" width="70" align="center">
-                        <template v-slot="scope">
-                            <span class="sequence-number">{{ scope.$index + 1 }}</span>
-                        </template>
-                    </el-table-column>
-                    <el-table-column prop="studentNum" label="学号" width="140" align="center" />
-                    <el-table-column prop="studentName" label="姓名" width="100" align="center" />
-                    <el-table-column prop="className" label="班级" width="200" align="center" />
-                    <el-table-column prop="courseNum" label="课程号" width="140" align="center" />
-                    <el-table-column prop="courseName" label="课程名" width="200" show-overflow-tooltip />
-                    <el-table-column prop="credit" label="学分" width="100" align="center">
-                        <template v-slot="scope">
-                            <el-tag type="info" size="small">{{ scope.row.credit }}</el-tag>
-                        </template>
-                    </el-table-column>
-                    <el-table-column prop="mark" label="成绩" width="100" align="center">
-                        <template v-slot="scope">
-                            <el-tag
-                                :type="scope.row.mark >= 90 ? 'success' : scope.row.mark >= 80 ? 'warning' : scope.row.mark >= 60 ? 'info' : 'danger'"
-                                size="small">
-                                {{ scope.row.mark }}
-                            </el-tag>
-                        </template>
-                    </el-table-column>
-                </el-table>
-            </div>
-        </div>
 
         <!-- 数据分析卡片 -->
         <div class="charts-card">
@@ -143,7 +103,7 @@
                         <DataAnalysis />
                     </el-icon>
                 </div>
-                <h3 class="card-title">数据分析</h3>
+                <h3 class="card-title">教学数据分析</h3>
             </div>
 
             <div class="charts-container">
@@ -151,7 +111,7 @@
                     <el-col :span="8">
                         <div class="chart-item">
                             <div class="chart-header">
-                                <h4>消费统计（柱状图）</h4>
+                                <h4>教学评估统计（柱状图）</h4>
                             </div>
                             <div id="myChartBar" class="chart-content"></div>
                         </div>
@@ -159,7 +119,7 @@
                     <el-col :span="8">
                         <div class="chart-item">
                             <div class="chart-header">
-                                <h4>成绩分布（饼图）</h4>
+                                <h4>课程分布（饼图）</h4>
                             </div>
                             <div id="myChartPie" class="chart-content"></div>
                         </div>
@@ -167,7 +127,7 @@
                     <el-col :span="8">
                         <div class="chart-item">
                             <div class="chart-header">
-                                <h4>消费趋势（折线图）</h4>
+                                <h4>教学成果趋势（折线图）</h4>
                             </div>
                             <div id="myChartLine" class="chart-content"></div>
                         </div>
@@ -178,16 +138,16 @@
     </div>
 </template>
 <script lang="ts" setup name="TeacherIntroduce">
-import type { StudentIntroduceData } from "~/domain/models/info";
+import type { TeacherIntroduceData } from "~/domain/models/info";
 import { container } from '~/inverfiy.config';
 import { ECharts, init } from 'echarts';
-import { ID_STUDENT_INTRODUCE_PRESENTER } from '~/types';
-import { StudentIntroducePresenter } from "~/domain/presenters/student-introduce-presenter";
+import { ID_TEACHER_INTRODUCE_PRESENTER } from '~/types';
+import { TeacherIntroducePresenter } from "~/domain/presenters/teacher-introduce-presenter";
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
-import { StudentItem } from "~/domain/models/person";
+import { TeacherItem } from "~/domain/models/person";
 import { User, Document, DataAnalysis } from '@element-plus/icons-vue'
-const presenter = container.get<StudentIntroducePresenter>(ID_STUDENT_INTRODUCE_PRESENTER);
-let data = ref<StudentIntroduceData>({ info: { personId: 0 } as StudentItem } as StudentIntroduceData);
+const presenter = container.get<TeacherIntroducePresenter>(ID_TEACHER_INTRODUCE_PRESENTER);
+let data = ref<TeacherIntroduceData>({ info: { personId: 0 } as TeacherItem } as TeacherIntroduceData);
 let timer: string | number | NodeJS.Timeout | undefined;
 let myChartBar: ECharts | null = null;
 let myChartLine: ECharts | null = null;
@@ -200,7 +160,7 @@ const props = defineProps({
 });
 
 const initChart = async () => {
-    await presenter.studentIntroduceInit(data.value);
+    await presenter.teacherIntroduceInit(data.value);
     drawEcharts();
 };
 
@@ -250,7 +210,7 @@ const drawEcharts = () => {
     );
     myChartBar.setOption({
         title: {
-            text: "日常消费统计",
+            text: "教学评估统计",
             textStyle: {
                 color: '#2c3e50',
                 fontSize: 14,
@@ -287,7 +247,7 @@ const drawEcharts = () => {
         },
         series: [
             {
-                name: "消费",
+                name: "评估",
                 type: "bar",
                 data: data.value.feeList.map((item) => item.value),
                 itemStyle: {
@@ -313,7 +273,7 @@ const drawEcharts = () => {
     );
     myChartLine.setOption({
         title: {
-            text: "消费趋势分析",
+            text: "教学成果趋势分析",
             textStyle: {
                 color: '#2c3e50',
                 fontSize: 14,
@@ -350,7 +310,7 @@ const drawEcharts = () => {
         },
         series: [
             {
-                name: "消费",
+                name: "成果",
                 type: "line",
                 data: data.value.feeList.map((item) => item.value),
                 itemStyle: {
@@ -381,7 +341,7 @@ const drawEcharts = () => {
     );
     myChartPie.setOption({
         title: {
-            text: "成绩分布统计",
+            text: "课程分布统计",
             textStyle: {
                 color: '#2c3e50',
                 fontSize: 14,
@@ -412,7 +372,7 @@ const drawEcharts = () => {
         ],
         series: [
             {
-                name: "成绩分布",
+                name: "课程分布",
                 type: "pie",
                 radius: ['40%', '70%'],
                 center: ['50%', '50%'],
@@ -519,7 +479,7 @@ const resizeChart = (): void => {
     text-align: center;
 }
 
-.student-avatar {
+.person-avatar {
     width: 160px;
     height: 200px;
     border-radius: 12px;
@@ -546,7 +506,7 @@ const resizeChart = (): void => {
 }
 
 /* 表单样式 */
-.student-form {
+.base-table-form {
     :deep(.el-form-item__label) {
         color: #606266;
         font-weight: 500;
@@ -574,50 +534,6 @@ const resizeChart = (): void => {
         color: #495057;
         font-weight: 500;
     }
-}
-
-/* 成绩表格样式 */
-.table-container {
-    padding: 24px;
-}
-
-.score-table {
-    :deep(.el-table__header) {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-
-        th {
-            background: transparent !important;
-            color: #2c3e50;
-            font-weight: 600;
-            border-bottom: 2px solid #667eea;
-        }
-    }
-
-    :deep(.el-table__row) {
-        transition: all 0.3s ease;
-
-        &:hover {
-            background: linear-gradient(135deg, #f0f2ff 0%, #e6f0ff 100%) !important;
-        }
-    }
-
-    :deep(.el-table td) {
-        border-bottom: 1px solid #f0f2f5;
-        padding: 12px 0;
-    }
-}
-
-.sequence-number {
-    width: 24px;
-    height: 24px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 600;
 }
 
 /* 图表区域样式 */
@@ -685,17 +601,16 @@ const resizeChart = (): void => {
 }
 
 @media (max-width: 768px) {
-    .student-introduce-container {
+    .main-view-container {
         padding: 12px;
     }
 
     .info-content,
-    .table-container,
     .charts-container {
         padding: 16px;
     }
 
-    .student-avatar {
+    .person-avatar {
         width: 120px;
         height: 150px;
     }

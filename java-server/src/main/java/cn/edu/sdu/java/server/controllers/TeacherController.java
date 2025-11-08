@@ -52,7 +52,7 @@ public class TeacherController {
     }
 
     @PostMapping("/getTeacherIntroduceData")
-    @PreAuthorize("hasRole('STUDENT') or hasRole('ADMIN')")
+    @PreAuthorize("hasRole('Teacher') or hasRole('ADMIN')")
     public DataResponse getTeacherIntroduceData(@Valid @RequestBody DataRequest dataRequest) {
         return teacherService.getTeacherIntroduceData(dataRequest);
     }
