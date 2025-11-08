@@ -56,4 +56,10 @@ public class TeacherController {
     public DataResponse getTeacherIntroduceData(@Valid @RequestBody DataRequest dataRequest) {
         return teacherService.getTeacherIntroduceData(dataRequest);
     }
+
+    @PostMapping("/getTeacherListExcl")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<StreamingResponseBody> getTeacherListExcl(@Valid @RequestBody DataRequest dataRequest) {
+        return teacherService.getTeacherListExcl(dataRequest);
+    }
 }

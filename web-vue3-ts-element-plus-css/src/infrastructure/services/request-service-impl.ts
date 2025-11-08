@@ -104,27 +104,27 @@ export class RequestServiceImpl implements IRequestService {
         data: data,
       }),
     };
-    const res = await fetch(url, requestOptions)
-      .then(async (response) => {
-        const blob = await response.blob();
-
-        // check for error response
-        if (!response.ok) {
-          // get error message from body or default to response status
-          const error = response.status;
-          return Promise.reject(error);
-        }
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = label;
-        link.click();
-        URL.revokeObjectURL(link.href);
-        return Promise.resolve(response.status);
-      })
-      .catch((error) => {
-        console.error("There was an error!", error);
-      });
-    return res;
+    
+    try {
+      const response = await fetch(url, requestOptions);
+      
+      if (!response.ok) {
+        console.error("导出失败，状态码:", response.status);
+        return response.status;
+      }
+      
+      const blob = await response.blob();
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = label;
+      link.click();
+      URL.revokeObjectURL(link.href);
+      
+      return 200; // 导出成功
+    } catch (error) {
+      console.error("导出过程中发生错误:", error);
+      return 500; // 服务器错误
+    }
   }
 
   public async getPdfData(url: string, data: any): Promise<string> {
@@ -156,7 +156,7 @@ export class RequestServiceImpl implements IRequestService {
       });
     return res as string;
   }
-  public async doExport(url: string, fileName: string, data: any): Promise<any> {
+  public async doExport(url: string, fileName: string, data: any): Promise<void> {
     const res = await this.downloadPost(url, fileName, data);
     if (res != 200) {
       alert("导出失败！");

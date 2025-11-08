@@ -53,4 +53,10 @@ public class ForumPostController {
     public DataResponse likePost(@Valid @RequestBody DataRequest dataRequest) {
         return forumPostService.likePost(dataRequest);
     }
+    
+    @PostMapping("/checkLikeStatus")
+    @PreAuthorize("hasRole('STUDENT') or hasRole('ADMIN') or hasRole('TEACHER')")
+    public DataResponse checkLikeStatus(@Valid @RequestBody DataRequest dataRequest) {
+        return forumPostService.checkLikeStatus(dataRequest);
+    }
 }

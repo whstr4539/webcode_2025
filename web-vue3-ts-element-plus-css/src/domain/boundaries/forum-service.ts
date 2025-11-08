@@ -10,6 +10,7 @@ export interface IForumService {
     forumPostDelete(postId: number): Promise<DataResponse>;
     getCategoryOptionList(): Promise<OptionItem[]>;
     likePost(postId: number): Promise<DataResponse>;
+    checkLikeStatus(postId: number): Promise<DataResponse>;
     
     // 评论相关方法
     getCommentList(postId: number): Promise<ForumCommentItem[]>;

@@ -51,7 +51,7 @@
       <div class="post-footer">
         <div class="actions">
           <el-button 
-              type="success" 
+              :type="isLiked ? 'warning' : 'success'" 
               @click="handleLike"
               :icon="Star">
               点赞 ({{ post.likeCount || 0 }})
@@ -196,6 +196,7 @@ const loading = ref(true) // 添加加载状态
 const error = ref('') // 添加错误状态
 const comments = ref<ForumCommentItem[]>([]) // 评论列表
 const commentContent = ref('') // 评论内容
+const isLiked = ref(false) // 用户是否已点赞当前帖子
 
 const editForm = reactive({
   postId: 0,
@@ -270,12 +271,30 @@ const handleLike = async () => {
     try {
         const res = await presenter.likePost(post.value.postId)
         if (res.code === 0) {
-            // 更新点赞数
-            post.value.likeCount = (post.value.likeCount || 0) + 1
+            // 根据后端返回的action和likeCount更新UI
+            const action = res.data?.action
+            const likeCount = res.data?.likeCount
+            
+            if (action && likeCount !== undefined) {
+                post.value.likeCount = likeCount
+                // 根据action更新点赞状态
+                isLiked.value = action === 'like'
+            }
         } 
     } catch (error) {
         console.error('点赞失败:', error)
         ElMessage.error('点赞失败，请稍后重试')
+    }
+}
+
+// 检查用户是否已点赞当前帖子
+const checkLikeStatus = async () => {
+    try {
+        if (post.value.postId) {
+            isLiked.value = await presenter.checkLikeStatus(post.value.postId)
+        }
+    } catch (error) {
+        console.error('检查点赞状态失败:', error)
     }
 }
 
@@ -463,6 +482,9 @@ onMounted(async () => {
       
       // 加载评论列表
       await loadComments();
+      
+      // 检查用户是否已点赞当前帖子
+      await checkLikeStatus();
     } else {
       error.value = '帖子ID无效'
       ElMessage.error('帖子ID无效')

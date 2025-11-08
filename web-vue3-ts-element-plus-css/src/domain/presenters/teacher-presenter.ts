@@ -93,4 +93,18 @@ export class TeacherPresenter {
             this.messageService.error(res.msg);
         }
     }
+
+    public async doExport(data: TeacherData): Promise<void> {
+        try {
+            await this.requestService.doExport(
+                "/api/teacher/getTeacherListExcl",
+                "教师.xlsx",
+                {
+                    numName: data.numName,
+                }
+            );
+        } catch (error) {
+            this.messageService.error("");
+        }
+    }
 }

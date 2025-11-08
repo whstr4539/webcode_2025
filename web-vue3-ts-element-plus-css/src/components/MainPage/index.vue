@@ -219,10 +219,15 @@ const drawEcharts = () => {
             }
         },
         legend: {
-            top: "bottom",
+            top: "85%",
+            left: "center",
             textStyle: {
-                color: '#666'
-            }
+                color: '#666',
+                fontSize: 12
+            },
+            itemWidth: 12,
+            itemHeight: 12,
+            itemGap: 8
         },
         color: [
             '#667eea', '#764ba2', '#f093fb', '#f5576c',
@@ -250,8 +255,8 @@ const drawEcharts = () => {
                 },
                 name: "用户分类",
                 type: "pie",
-                radius: [30, 120],
-                center: ["50%", "50%"],
+                radius: [30, 100],
+                center: ["50%", "40%"],
                 roseType: "area",
                 emphasis: {
                     itemStyle: {
@@ -311,7 +316,7 @@ const resizeChart = (): void => {
     height: 32px;
     border-radius: 50%;
     padding: 6px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-color: #ffffff;
     box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
     margin-right: 12px;
     transition: all 0.3s ease;

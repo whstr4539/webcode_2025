@@ -36,7 +36,7 @@
         </div>
       </template>
       <TeacherIntroduce :personId="introducePersonId" />
-      <template #footer>Teacher
+      <template #footer>
         <div class="dialog-footer">
           <el-button type="info" plain @click="introduceVisible = false" class="dialog-btn">
             <el-icon>
@@ -207,6 +207,12 @@
               </el-icon>
               查询
             </el-button>
+            <el-button type="warning" @click="doExport()" class="export-btn">
+              <el-icon>
+                <Download />
+              </el-icon>
+              导出
+            </el-button>
           </div>
         </div>
       </div>
@@ -264,9 +270,9 @@
 
         <!-- 分页器 -->
         <div class="pagination-container">
-          <el-pagination size="default" background :total="data.pagination.total"
-            :current-page="data.pagination.currentPage" :page-size="data.pagination.pageSize"
-            @current-change="handleChangePage" layout="total, prev, pager, next, jumper" class="custom-pagination" />
+          <el-pagination background :total="data.pagination.total"
+            v-model:current-page="data.pagination.currentPage" v-model:page-size="data.pagination.pageSize"
+            @change="handleChangePage" layout="total, prev, pager, next, jumper" class="custom-pagination" />
         </div>
       </div>
     </div>
@@ -327,6 +333,10 @@ const onSuccessPhoto = async (res: any) => {
 const familyMember = async (personId: number) => {
   memberPersonId.value = personId;
   memberVisible.value = true;
+};
+
+const doExport = async () => {
+  await presenter.doExport(data.value);
 };
 </script>
 <style lang="scss" scoped></style>

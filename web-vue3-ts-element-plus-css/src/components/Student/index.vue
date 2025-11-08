@@ -282,9 +282,9 @@
 
         <!-- 分页器 -->
         <div class="pagination-container">
-          <el-pagination size="default" background :total="data.pagination.total"
-            :current-page="data.pagination.currentPage" :page-size="data.pagination.pageSize"
-            @current-change="handleChangePage" layout="total, prev, pager, next, jumper" class="custom-pagination" />
+          <el-pagination background :total="data.pagination.total"
+            v-model:current-page="data.pagination.currentPage" v-model:page-size="data.pagination.pageSize"
+            @change="handleChangePage" layout="total, prev, pager, next, jumper" class="custom-pagination" />
         </div>
       </div>
     </div>

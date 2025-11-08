@@ -232,4 +232,62 @@ public class TeacherService {
         data.put("info", info);
         return CommonMethod.getReturnData(data);
     }
+
+    public ResponseEntity<StreamingResponseBody> getTeacherListExcl(DataRequest dataRequest) {
+        String numName = dataRequest.getString("numName");
+        List<Map<String,Object>> list = getTeacherMapList(numName);
+        Integer[] widths = {8, 20, 10, 15, 15, 15, 25, 10, 15, 30, 20, 30};
+        int i, j, k;
+        String[] titles = {"序号", "工号", "姓名", "学院", "职称", "学位", "证件号码", "性别", "出生日期", "邮箱", "电话", "地址"};
+        String outPutSheetName = "teacher.xlsx";
+        XSSFWorkbook wb = new XSSFWorkbook();
+        XSSFCellStyle styleTitle = CommonMethod.createCellStyle(wb, 20);
+        XSSFSheet sheet = wb.createSheet(outPutSheetName);
+        for (j = 0; j < widths.length; j++) {
+            sheet.setColumnWidth(j, widths[j] * 256);
+        }
+        //合并第一行
+        XSSFCellStyle style = CommonMethod.createCellStyle(wb, 11);
+        XSSFRow row = null;
+        XSSFCell[] cell = new XSSFCell[widths.length];
+        row = sheet.createRow((int) 0);
+        for (j = 0; j < widths.length; j++) {
+            cell[j] = row.createCell(j);
+            cell[j].setCellStyle(style);
+            cell[j].setCellValue(titles[j]);
+            cell[j].getCellStyle();
+        }
+        Map<String,Object> m;
+        if (list != null && !list.isEmpty()) {
+            for (i = 0; i < list.size(); i++) {
+                row = sheet.createRow(i + 1);
+                for (j = 0; j < widths.length; j++) {
+                    cell[j] = row.createCell(j);
+                    cell[j].setCellStyle(style);
+                }
+                m = list.get(i);
+                cell[0].setCellValue((i + 1) + "");
+                cell[1].setCellValue(CommonMethod.getString(m, "num"));
+                cell[2].setCellValue(CommonMethod.getString(m, "name"));
+                cell[3].setCellValue(CommonMethod.getString(m, "dept"));
+                cell[4].setCellValue(CommonMethod.getString(m, "title"));
+                cell[5].setCellValue(CommonMethod.getString(m, "degree"));
+                cell[6].setCellValue(CommonMethod.getString(m, "card"));
+                cell[7].setCellValue(CommonMethod.getString(m, "genderName"));
+                cell[8].setCellValue(CommonMethod.getString(m, "birthday"));
+                cell[9].setCellValue(CommonMethod.getString(m, "email"));
+                cell[10].setCellValue(CommonMethod.getString(m, "phone"));
+                cell[11].setCellValue(CommonMethod.getString(m, "address"));
+            }
+        }
+        try {
+            StreamingResponseBody stream = wb::write;
+            return ResponseEntity.ok()
+                    .contentType(CommonMethod.exelType)
+                    .body(stream);
+
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().build();
+        }
+    }
 }

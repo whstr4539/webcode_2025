@@ -12,15 +12,15 @@ const routes = [
       if (storedUserInfo) {
         try {
           const parsed = JSON.parse(storedUserInfo);
-          // 如果用户已登录，重定向到主页面
-          if (parsed.userInfo && parsed.userInfo.loggedIn) {
+          // 如果用户已登录且有有效token，重定向到主页面
+          if (parsed.userInfo && parsed.userInfo.loggedIn && parsed.userInfo.token) {
             return "/mainPage";
           }
         } catch (error) {
           console.error('解析localStorage数据失败:', error);
         }
       }
-      // 如果没有登录状态，重定向到登录页
+      // 如果没有登录状态或token无效，重定向到登录页
       return "/Login";
     },
   },

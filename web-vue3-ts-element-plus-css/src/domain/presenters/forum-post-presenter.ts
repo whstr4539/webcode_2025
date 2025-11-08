@@ -117,7 +117,12 @@ export class ForumPostPresenter {
         try {
             const res = await this.service.likePost(postId);
             if (res.code == 0) {
-                this.messageService.success("点赞成功");
+                const action = res.data?.action;
+                if (action === "like") {
+                    this.messageService.success("点赞成功");
+                } else if (action === "unlike") {
+                    this.messageService.success("取消点赞成功");
+                }
             } else {
                 this.messageService.error(res.msg);
             }
@@ -125,6 +130,19 @@ export class ForumPostPresenter {
         } catch (error) {
             console.error("点赞失败:", error);
             return { code: -1, msg: "点赞失败", data: null };
+        }
+    }
+    
+    public async checkLikeStatus(postId: number): Promise<boolean> {
+        try {
+            const res = await this.service.checkLikeStatus(postId);
+            if (res.code == 0) {
+                return res.data?.isLiked || false;
+            }
+            return false;
+        } catch (error) {
+            console.error("检查点赞状态失败:", error);
+            return false;
         }
     }
 
