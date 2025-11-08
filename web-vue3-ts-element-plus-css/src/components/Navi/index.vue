@@ -32,10 +32,10 @@
             <div class="menu-banner">
                 <el-scrollbar class="scrollbar">
                     <el-menu background-color="#AA0000" text-color="#ffffff" active-text-color="#409eff" router
-                        :default-openeds="['0']" class="sidebar-menu" mode="horizontal">
+                        :default-active="activeMenuIndex" :default-openeds="['0']" class="sidebar-menu" mode="horizontal">
                         <template v-for="(v, i) in systemConfig.menuList" :key="i">
                             <template v-if="v.sList && v.sList.length > 0">
-                                <el-sub-menu :index="i.toString()">
+                                <el-sub-menu :index="i.toString()" :class="{ 'is-active': isSubMenuActive(v) }">
                                     <template v-slot:title>
                                         <i class="el-icon-location"></i>
                                         <span>{{ v.title }}</span>
@@ -73,33 +73,83 @@
 import { container } from '~/inverfiy.config';
 import { ID_APP_PRESENTER } from '~/types';
 import { AppPresenter } from "~/infrastructure/presenters/app-presenter";
-import { ref, onMounted, onUnmounted, computed } from 'vue';
+import { ref, onMounted, onUnmounted, computed, watch } from 'vue';
 import { storeToRefs } from 'pinia';
-import { useRouter } from 'vue-router';
+import { useRouter, useRoute } from 'vue-router';
 import { useAppStore } from "~/stores/app";
 const appPresenter = container.get<AppPresenter>(ID_APP_PRESENTER);
 
 // 组件状态
 const isCollapse = ref(false);
 const timer = ref(null);
+const activeMenuIndex = ref(''); // 当前激活的一级菜单索引
 
 // 获取store和router
 const appStore = useAppStore();
 const router = useRouter();
+const route = useRoute();
 
     // 使用storeToRefs从pinia store获取响应式状态
 const { systemConfig, userInfo } = storeToRefs(appStore);
     
    
+// 根据当前路由路径匹配对应的一级菜单索引
+const getActiveMenuIndex = (currentPath: string) => {
+    if (!systemConfig.value.menuList) return '';
+    
+    // 遍历一级菜单
+    for (let i = 0; i < systemConfig.value.menuList.length; i++) {
+        const menu = systemConfig.value.menuList[i];
+        
+        // 如果当前菜单有子菜单，检查子菜单路径是否匹配当前路由
+        if (menu.sList && menu.sList.length > 0) {
+            for (let j = 0; j < menu.sList.length; j++) {
+                const subMenu = menu.sList[j];
+                if (subMenu.path && currentPath === '/' + subMenu.path) {
+                    return '/' + subMenu.path; // 返回子菜单的完整路径
+                }
+            }
+        } else {
+            // 如果是一级菜单项，直接检查路径匹配
+            if (menu.path && currentPath === '/' + menu.path) {
+                return '/' + menu.path; // 返回一级菜单的完整路径
+            }
+        }
+    }
+    
+    return '';
+};
+
+// 判断子菜单是否应该处于激活状态
+const isSubMenuActive = (menu: any) => {
+    if (!menu.sList || menu.sList.length === 0) return false;
+    
+    const currentPath = route.path;
+    for (let i = 0; i < menu.sList.length; i++) {
+        const subMenu = menu.sList[i];
+        if (subMenu.path && currentPath === '/' + subMenu.path) {
+            return true;
+        }
+    }
+    
+    return false;
+};
+
+// 监听路由变化，更新激活菜单
+watch(() => route.path, (newPath) => {
+    activeMenuIndex.value = getActiveMenuIndex(newPath);
+    console.log('当前路由:', newPath, '激活菜单索引:', activeMenuIndex.value);
+}, { immediate: true });
+
 // 生命周期钩子
 onMounted(async () => {
-    // 检查localStorage中是否有登录状态
+    // 检查localStorage中是否有有效的登录状态
     const storedUserInfo = localStorage.getItem('app');
     if (storedUserInfo) {
         try {
             const parsed = JSON.parse(storedUserInfo);
-            // 如果用户已登录，保持当前状态
-            if (parsed.userInfo && parsed.userInfo.loggedIn) {
+            // 如果用户已登录且有有效token，保持当前状态
+            if (parsed.userInfo && parsed.userInfo.loggedIn && parsed.userInfo.token) {
                 console.log('用户已登录，保持状态');
                 return;
             }
@@ -107,7 +157,7 @@ onMounted(async () => {
             console.error('解析localStorage数据失败:', error);
         }
     }
-    // 如果没有登录状态，才跳转到登录页
+    // 如果没有有效的登录状态，才跳转到登录页
     router.push({ path: "/Login" });
 });
 
@@ -215,7 +265,7 @@ const changeUser = async (type: string) => {
     /* 注释掉原来的悬停颜色 */
     /* color: #f0f0f0; */
     /* 添加新的悬停颜色 */
-    color: #666666;
+    color: #409eff;
 }
 
 /* 新增的包含菜单的容器样式 */
@@ -246,8 +296,9 @@ const changeUser = async (type: string) => {
     gap: 0; /* 移除菜单项之间的间隙 */
 }
 
-.sidebar-menu :deep(.el-sub-menu__title) {
-    padding: 0 35px !important; /* 增加左右内边距，扩展宽度 */
+.sidebar-menu :deep(.el-sub-menu__title),
+.sidebar-menu :deep(.el-menu-item) {
+    padding: 0 35px !important;
     height: 70px;
     line-height: 70px;
     border-bottom: none;
@@ -255,34 +306,18 @@ const changeUser = async (type: string) => {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 150px; /* 扩展最小宽度 */
-    max-width: 200px; /* 设置最大宽度限制 */
-    font-size: 16px; /* 稍微增大字体 */
+    min-width: 150px;
+    max-width: 200px;
+    font-size: 16px;
     font-weight: 500;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    margin: 0; /* 移除外边距 */
+    margin: 0;
 }
 
 .sidebar-menu :deep(.el-menu-item) {
-    padding: 0 35px !important; /* 增加左右内边距，扩展宽度 */
-    height: 70px;
-    line-height: 70px;
-    border-bottom: none;
     transition: all 0.3s ease;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 150px; /* 扩展最小宽度 */
-    max-width: 200px; /* 设置最大宽度限制 */
-    font-size: 16px; /* 稍微增大字体 */
-    font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin: 0; /* 移除外边距 */
 }
 
 .sidebar-menu :deep(.el-menu-item:hover) {
@@ -293,15 +328,30 @@ const changeUser = async (type: string) => {
 .sidebar-menu :deep(.el-menu-item.is-active) {
     background-color: #409eff !important;
     color: #ffffff !important;
+}
+
+/* 子菜单激活状态样式 */
+.sidebar-menu :deep(.el-sub-menu.is-active .el-sub-menu__title) {
+    background-color: #409eff !important;
+    color: #ffffff !important;
     border-bottom: 3px solid #67c23a;
 }
 
 /* 子菜单样式 */
+.sidebar-menu :deep(.el-sub-menu .el-sub-menu__title) {
+    position: relative;
+}
+
 .sidebar-menu :deep(.el-sub-menu .el-menu) {
     background-color: #2c3039 !important;
-    border: 1px solid #409eff;
+    border: 10px solid #409eff;
     border-radius: 4px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    margin-top: 0;
 }
 
 .sidebar-menu :deep(.el-sub-menu .el-menu-item) {

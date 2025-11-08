@@ -36,7 +36,7 @@
         </div>
       </template>
       <TeacherIntroduce :personId="introducePersonId" />
-      <template #footer>Teacher
+      <template #footer>
         <div class="dialog-footer">
           <el-button type="info" plain @click="introduceVisible = false" class="dialog-btn">
             <el-icon>

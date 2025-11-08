@@ -64,6 +64,13 @@ export class ForumServiceImpl implements IForumService {
         return res as DataResponse;
     }
     
+    public async checkLikeStatus(postId: number): Promise<DataResponse> {
+        const res = await this.requestService.generalRequest("/api/forumPost/checkLikeStatus", {
+            postId: postId,
+        });
+        return res as DataResponse;
+    }
+    
    
 
     public async forumCommentSave(comment: ForumCommentItem): Promise<DataResponse> {

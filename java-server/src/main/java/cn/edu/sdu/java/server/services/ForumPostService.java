@@ -1,26 +1,31 @@
 package cn.edu.sdu.java.server.services;
 
+import cn.edu.sdu.java.server.models.ForumLike;
 import cn.edu.sdu.java.server.models.ForumPost;
 import cn.edu.sdu.java.server.models.User;
 import cn.edu.sdu.java.server.payload.request.DataRequest;
 import cn.edu.sdu.java.server.payload.response.DataResponse;
 import cn.edu.sdu.java.server.payload.response.OptionItem;
 import cn.edu.sdu.java.server.payload.response.OptionItemList;
+import cn.edu.sdu.java.server.repositorys.ForumLikeRepository;
 import cn.edu.sdu.java.server.repositorys.ForumPostRepository;
 import cn.edu.sdu.java.server.repositorys.UserRepository;
 import cn.edu.sdu.java.server.util.CommonMethod;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.*;
 
 @Service
 public class ForumPostService{
     private final ForumPostRepository forumPostRepository;
     private final UserRepository userRepository;
+    private final ForumLikeRepository forumLikeRepository;
 
-    public ForumPostService(ForumPostRepository forumPostRepository, UserRepository userRepository) {
+    public ForumPostService(ForumPostRepository forumPostRepository, UserRepository userRepository, ForumLikeRepository forumLikeRepository) {
         this.forumPostRepository = forumPostRepository;
         this.userRepository = userRepository;
+        this.forumLikeRepository = forumLikeRepository;
     }
 
     public DataResponse getForumPostList(DataRequest dataRequest) {
@@ -199,11 +204,67 @@ public class ForumPostService{
         
         ForumPost post = op.get();
         
-        // 增加点赞数
-        post.setLikeCount(post.getLikeCount() + 1);
-        forumPostRepository.save(post);
+        // 获取当前用户
+        Optional<User> userOptional = userRepository.findByUserName(userName);
+        if (!userOptional.isPresent()) {
+            return CommonMethod.getReturnMessageError("用户不存在");
+        }
+        User user = userOptional.get();
         
-        return CommonMethod.getReturnMessageOK();
+        // 检查用户是否已经点赞过该帖子
+        Optional<ForumLike> likeOptional = forumLikeRepository.findByPostIdAndUserId(postId, user.getPersonId());
+        
+        if (likeOptional.isPresent()) {
+            // 用户已经点赞过，执行取消点赞操作
+            ForumLike like = likeOptional.get();
+            if (like.getStatus() == 1) {
+                // 当前是点赞状态，取消点赞
+                like.setStatus(0);
+                like.setUpdateTime(LocalDateTime.now());
+                forumLikeRepository.save(like);
+                
+                // 减少点赞数
+                post.setLikeCount(Math.max(0, post.getLikeCount() - 1));
+                forumPostRepository.save(post);
+                
+                Map<String, Object> result = new HashMap<>();
+                result.put("action", "unlike");
+                result.put("likeCount", post.getLikeCount());
+                return CommonMethod.getReturnData(result);
+            } else {
+                // 当前是取消点赞状态，重新点赞
+                like.setStatus(1);
+                like.setUpdateTime(LocalDateTime.now());
+                forumLikeRepository.save(like);
+                
+                // 增加点赞数
+                post.setLikeCount(post.getLikeCount() + 1);
+                forumPostRepository.save(post);
+                
+                Map<String, Object> result = new HashMap<>();
+                result.put("action", "like");
+                result.put("likeCount", post.getLikeCount());
+                return CommonMethod.getReturnData(result);
+            }
+        } else {
+            // 用户没有点赞过，创建新的点赞记录
+            ForumLike like = new ForumLike();
+            like.setPostId(postId);
+            like.setUserId(user.getPersonId());
+            like.setCreateTime(LocalDateTime.now());
+            like.setUpdateTime(LocalDateTime.now());
+            like.setStatus(1);
+            forumLikeRepository.save(like);
+            
+            // 增加点赞数
+            post.setLikeCount(post.getLikeCount() + 1);
+            forumPostRepository.save(post);
+            
+            Map<String, Object> result = new HashMap<>();
+            result.put("action", "like");
+            result.put("likeCount", post.getLikeCount());
+            return CommonMethod.getReturnData(result);
+        }
     }
     
     public DataResponse getForumPostDetail(DataRequest dataRequest) {
@@ -262,5 +323,45 @@ public class ForumPostService{
             post.setCommentCount(Math.max(0, post.getCommentCount() + increment));
             forumPostRepository.save(post);
         }
+    }
+    
+    public DataResponse checkLikeStatus(DataRequest dataRequest) {
+        String userName = CommonMethod.getUsername();
+        
+        // 检查权限 - 只有登录用户才能检查点赞状态
+        if (userName == null || userName.isEmpty()) {
+            return CommonMethod.getReturnMessageError("请先登录");
+        }
+        
+        Integer postId = dataRequest.getInteger("postId");
+        
+        if (postId == null || postId <= 0) {
+            return CommonMethod.getReturnMessageError("帖子ID无效");
+        }
+        
+        Optional<ForumPost> op = forumPostRepository.findById(postId);
+        if (!op.isPresent() || op.get().getStatus() == 0) {
+            return CommonMethod.getReturnMessageError("帖子不存在或已被删除");
+        }
+        
+        // 获取当前用户
+        Optional<User> userOptional = userRepository.findByUserName(userName);
+        if (!userOptional.isPresent()) {
+            return CommonMethod.getReturnMessageError("用户不存在");
+        }
+        User user = userOptional.get();
+        
+        // 检查用户是否已经点赞过该帖子
+        Optional<ForumLike> likeOptional = forumLikeRepository.findByPostIdAndUserId(postId, user.getPersonId());
+        
+        Map<String, Object> result = new HashMap<>();
+        if (likeOptional.isPresent()) {
+            ForumLike like = likeOptional.get();
+            result.put("isLiked", like.getStatus() == 1);
+        } else {
+            result.put("isLiked", false);
+        }
+        
+        return CommonMethod.getReturnData(result);
     }
 }

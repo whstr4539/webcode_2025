@@ -93,48 +93,6 @@
                 </div>
             </div>
         </div>
-
-
-        <!-- 数据分析卡片 -->
-        <div class="charts-card">
-            <div class="card-header">
-                <div class="header-icon">
-                    <el-icon>
-                        <DataAnalysis />
-                    </el-icon>
-                </div>
-                <h3 class="card-title">教学数据分析</h3>
-            </div>
-
-            <div class="charts-container">
-                <el-row :gutter="20">
-                    <el-col :span="8">
-                        <div class="chart-item">
-                            <div class="chart-header">
-                                <h4>教学评估统计（柱状图）</h4>
-                            </div>
-                            <div id="myChartBar" class="chart-content"></div>
-                        </div>
-                    </el-col>
-                    <el-col :span="8">
-                        <div class="chart-item">
-                            <div class="chart-header">
-                                <h4>课程分布（饼图）</h4>
-                            </div>
-                            <div id="myChartPie" class="chart-content"></div>
-                        </div>
-                    </el-col>
-                    <el-col :span="8">
-                        <div class="chart-item">
-                            <div class="chart-header">
-                                <h4>教学成果趋势（折线图）</h4>
-                            </div>
-                            <div id="myChartLine" class="chart-content"></div>
-                        </div>
-                    </el-col>
-                </el-row>
-            </div>
-        </div>
     </div>
 </template>
 <script lang="ts" setup name="TeacherIntroduce">

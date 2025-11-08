@@ -13,7 +13,8 @@
           <el-button type="primary" class="login-button" @click="loginSubmit()">登录</el-button>
         </el-form-item>
         <div class="login-tip">
-          温馨提示：用户名为“职工号／学号”，初始密码为123456。
+          温馨提示：<br>
+          用户名为"职工号／学号"，初始密码为123456。
         </div>
       </el-form>
     </div>
