@@ -78,42 +78,42 @@
                             <el-icon class="title-icon">
                                 <Setting />
                             </el-icon>
-                            核心特性
+                            项目特色
                         </h4>
                         <div class="features-grid">
                             <div class="feature-item">
                                 <div class="feature-icon">🎨</div>
                                 <div class="feature-text">
-                                    <strong>组件库完整</strong>
-                                    <span>Element Plus 布局、表单、基础组件的完整示例</span>
+                                    <strong>前端美化</strong>
+                                    <span>让前端尽量简洁美观</span>
                                 </div>
                             </div>
                             <div class="feature-item">
                                 <div class="feature-icon">📊</div>
                                 <div class="feature-text">
-                                    <strong>功能丰富</strong>
-                                    <span>数据表格、消息提示、对话框等常用组件应用</span>
+                                    <strong>组件丰富</strong>
+                                    <span>数据表格、消息提示、对话框、图表等组件均有实现</span>
                                 </div>
                             </div>
                             <div class="feature-item">
                                 <div class="feature-icon">👥</div>
                                 <div class="feature-text">
-                                    <strong>管理模块</strong>
-                                    <span>学生管理、课程管理和成绩管理功能模块</span>
+                                    <strong>功能多样</strong>
+                                    <span>集成了人员管理模块，教务模块，审批模块及论坛模块</span>
                                 </div>
                             </div>
                             <div class="feature-item">
                                 <div class="feature-icon">🏗️</div>
                                 <div class="feature-text">
-                                    <strong>架构清晰</strong>
-                                    <span>组件化设计，采用清洁架构实现前端数据分离</span>
+                                    <strong>团队分工</strong>
+                                    <span>用git进行版本管理，用gitee实现项目管理，优化开发效率</span>
                                 </div>
                             </div>
                             <div class="feature-item">
                                 <div class="feature-icon">⚡</div>
                                 <div class="feature-text">
-                                    <strong>技术先进</strong>
-                                    <span>Spring Boot 3 后台，兼容《高级程序开发》课程</span>
+                                    <strong>创新实现</strong>
+                                    <span>实现了论坛功能：一个集成了帖子、评论、权限、点赞逻辑的复杂模块</span>
                                 </div>
                             </div>
                         </div>
@@ -128,7 +128,7 @@
                         <el-icon class="header-icon-small warning">
                             <Document />
                         </el-icon>
-                        <span class="card-title">Web 技术项目实验和提交要求</span>
+                        <span class="card-title">Web 技术项目实验技术框架和实现功能</span>
                     </div>
                 </template>
                 <div class="card-content">
@@ -139,7 +139,7 @@
                                     <el-icon class="title-icon">
                                         <Monitor />
                                     </el-icon>
-                                    技术要求
+                                    技术框架
                                 </h4>
                                 <div class="requirement-list">
                                     <div class="requirement-item">
@@ -177,16 +177,16 @@
                             <div class="requirement-section">
                                 <h4 class="section-title">
                                     <el-icon class="title-icon">
-                                        <Upload />
+                                        <Checked />
                                     </el-icon>
-                                    提交要求
+                                    实现功能
                                 </h4>
                                 <div class="requirement-list">
                                     <div class="requirement-item">
                                         <div class="req-icon">📦</div>
                                         <div class="req-content">
-                                            <strong>项目打包</strong>
-                                            <span>前后端代码打包成完整项目</span>
+                                            <strong>管理功能</strong>
+                                            <span>实现了完善的增删改查功能</span>
                                         </div>
                                     </div>
                                     <div class="requirement-item">
@@ -199,15 +199,15 @@
                                     <div class="requirement-item">
                                         <div class="req-icon">👤</div>
                                         <div class="req-content">
-                                            <strong>角色管理</strong>
-                                            <span>主界面包含角色切换功能</span>
+                                            <strong>审批功能</strong>
+                                            <span>实现了多角色控制的流程功能</span>
                                         </div>
                                     </div>
                                     <div class="requirement-item">
                                         <div class="req-icon">📱</div>
                                         <div class="req-content">
-                                            <strong>展示页面</strong>
-                                            <span>系统介绍页面包含截图轮播</span>
+                                            <strong>论坛功能</strong>
+                                            <span>实现了集成帖子，评论，点赞的基础论坛功能</span>
                                         </div>
                                     </div>
                                 </div>
@@ -226,7 +226,8 @@ const imageUrl = [
     { url: "/app/img1.jpg" },
     { url: "/app/img2.jpg" },
     { url: "/app/img3.jpg" },
-    { url: "/app/img4.jpg" }
+    { url: "/app/img4.jpg" },
+    { url: "/app/img5.jpg" }
 ];
 </script>
 
@@ -715,7 +716,7 @@ const imageUrl = [
     }
 }
 
-/* 深色模式适配 */
+/* 深色模式适配 
 @media (prefers-color-scheme: dark) {
     .system-intro-container {
         background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
@@ -735,17 +736,19 @@ const imageUrl = [
         background: #34495e;
         border-color: rgba(255, 255, 255, 0.1);
     }
-
-    .card-title,
+    .media-title
+    {
+        color: #2c3e50;
+    }
     .header-title,
-    .media-title,
+    .card-title,
     .section-title {
-        color: #ecf0f1;
+        color: #ffffff;
     }
 
     .description,
     .card-content {
         color: #bdc3c7;
     }
-}
+}*/
 </style>
