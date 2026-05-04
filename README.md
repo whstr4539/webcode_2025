@@ -72,7 +72,11 @@ web2025_code/
 cd java-server
 ```
 
-2. 配置数据库（修改 `src/main/resources/application.yml`）
+2. 配置数据库
+   - 确保 MySQL 已安装并运行
+   - 创建数据库（如 `web_db`）
+   - 修改 `src/main/resources/application.yml` 中的数据库连接配置（`spring.datasource.url`、`username`、`password`）
+   - JPA 会在启动时自动创建表结构（`ddl-auto: update`）
 
 3. 使用 Maven 启动
 ```bash
@@ -81,7 +85,7 @@ cd java-server
 mvnw.cmd spring-boot:run
 ```
 
-后端服务默认运行在 `http://localhost:8080`
+后端服务默认运行在 `http://localhost:22222`
 
 ### 前端启动
 
