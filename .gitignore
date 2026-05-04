@@ -98,7 +98,12 @@ dist-ssr/
 # =====================
 # Claude Code
 .claude/
-.memory/
+
+# 视频文件
+*.mp4
+
+# 前端构建输出
+java-server/src/main/resources/public/assets/
 
 # =====================
 # 其他
